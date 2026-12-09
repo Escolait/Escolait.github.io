@@ -1,0 +1,9 @@
+TUTO comment tester internet
+
+I/ materiel/virtuel
+-cable brancher
+-même switch
+
+II/ logique
+-même plage d'adresse (faire un ping)	
+-passerelle (problème de DNS)

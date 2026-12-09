@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDC - Théâtre - Inscription</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-mdc">MDC</div>
+            <div class="logo-activite">Théâtre</div>
+        </div>
+        <p class="slogan">Découvrez l'art de la scène</p>
+    </header>
+
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="presentation.html">Présentation</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="planning.html">Planning</a></li>
+            <li><a href="inscription.html" class="actif">Inscription</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Formulaire d'inscription</h2>
+        <p>Inscrivez-vous à nos cours de théâtre en remplissant le formulaire ci-dessous.</p>
+
+        <form id="form-inscription" onsubmit="return validerInscription(event)">
+            <div class="form-groupe">
+                <label for="nom">Nom <span class="obligatoire">*</span></label>
+                <input type="text" id="nom" name="nom" required>
+                <span class="erreur" id="erreur-nom"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="prenom">Prénom <span class="obligatoire">*</span></label>
+                <input type="text" id="prenom" name="prenom" required>
+                <span class="erreur" id="erreur-prenom"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="email">Email <span class="obligatoire">*</span></label>
+                <input type="email" id="email" name="email" required>
+                <span class="erreur" id="erreur-email"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="telephone">Téléphone <span class="obligatoire">*</span></label>
+                <input type="tel" id="telephone" name="telephone" pattern="[0-9]{10}" required>
+                <span class="erreur" id="erreur-telephone"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="date-naissance">Date de naissance <span class="obligatoire">*</span></label>
+                <input type="date" id="date-naissance" name="date-naissance" required>
+                <span class="erreur" id="erreur-date-naissance"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="niveau">Niveau <span class="obligatoire">*</span></label>
+                <select id="niveau" name="niveau" required>
+                    <option value="">Sélectionnez votre niveau</option>
+                    <option value="debutant">Débutant</option>
+                    <option value="intermediaire">Intermédiaire</option>
+                    <option value="confirme">Confirmé</option>
+                </select>
+                <span class="erreur" id="erreur-niveau"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="cours">Cours souhaité <span class="obligatoire">*</span></label>
+                <select id="cours" name="cours" required>
+                    <option value="">Sélectionnez un cours</option>
+                    <option value="mardi">Mardi 18h-20h (Débutants)</option>
+                    <option value="jeudi">Jeudi 18h-20h (Confirmés)</option>
+                </select>
+                <span class="erreur" id="erreur-cours"></span>
+            </div>
+
+            <div class="form-groupe">
+                <label for="experience">Expérience théâtrale</label>
+                <textarea id="experience" name="experience" rows="4"></textarea>
+            </div>
+
+            <div class="form-groupe checkbox">
+                <input type="checkbox" id="conditions" name="conditions" required>
+                <label for="conditions">J'accepte les conditions générales <span class="obligatoire">*</span></label>
+                <span class="erreur" id="erreur-conditions"></span>
+            </div>
+
+            <button type="submit" class="btn-soumettre">S'inscrire</button>
+        </form>
+
+        <div id="message-confirmation" class="confirmation"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Maison De la Culture - Atelier Théâtre</p>
+        <p><a href="contact.html">Contactez-nous</a> | <a href="#confidentialite">Confidentialité</a></p>
+    </footer>
+
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

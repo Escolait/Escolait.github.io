@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDC - Théâtre - Planning</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-mdc">MDC</div>
+            <div class="logo-activite">Théâtre</div>
+        </div>
+        <p class="slogan">Découvrez l'art de la scène</p>
+    </header>
+
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="presentation.html">Présentation</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="planning.html" class="actif">Planning</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Planning des événements</h2>
+        <p>Cliquez sur un événement pour obtenir plus d'informations.</p>
+
+        <div id="calendrier">
+            <div class="evenement" data-id="1">
+                <h3>Cours hebdomadaire - Débutants</h3>
+                <p class="date">Tous les mardis - 18h00-20h00</p>
+                <button class="btn-details" onclick="afficherDetails(1)">Plus d'infos</button>
+            </div>
+
+            <div class="evenement" data-id="2">
+                <h3>Cours hebdomadaire - Confirmés</h3>
+                <p class="date">Tous les jeudis - 18h00-20h00</p>
+                <button class="btn-details" onclick="afficherDetails(2)">Plus d'infos</button>
+            </div>
+
+            <div class="evenement" data-id="3">
+                <h3>Stage d'improvisation</h3>
+                <p class="date">20-21 décembre 2025</p>
+                <button class="btn-details" onclick="afficherDetails(3)">Plus d'infos</button>
+            </div>
+
+            <div class="evenement" data-id="4">
+                <h3>Représentation publique</h3>
+                <p class="date">15 juin 2026 - 20h00</p>
+                <button class="btn-details" onclick="afficherDetails(4)">Plus d'infos</button>
+            </div>
+
+            <div class="evenement" data-id="5">
+                <h3>Portes ouvertes</h3>
+                <p class="date">5 septembre 2026 - 14h00-18h00</p>
+                <button class="btn-details" onclick="afficherDetails(5)">Plus d'infos</button>
+            </div>
+        </div>
+
+        <div id="modal-details" class="modal">
+            <div class="modal-contenu">
+                <span class="fermer" onclick="fermerModal()">&times;</span>
+                <h3 id="modal-titre"></h3>
+                <p id="modal-date"></p>
+                <p id="modal-description"></p>
+                <p id="modal-lieu"></p>
+                <p id="modal-tarif"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Maison De la Culture - Atelier Théâtre</p>
+        <p><a href="contact.html">Contactez-nous</a> | <a href="#confidentialite">Confidentialité</a></p>
+    </footer>
+
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

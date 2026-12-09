@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche IPv6</title>
+<meta name="claude:search" content="Fiche de révision complète sur IPv6 pour un étudiant en réseaux : l'adresse décortiquée, les types d'adresses, SLAAC, DHCPv6, NDP, la cohabitation avec IPv4, la sécurité et les chiffres 2025-2026 vérifiés. On y teste des adresses dans un outil de simplification et on s'entraîne avec des cartes question-réponse. Feuilles blanches sur fond bleu pâle, phrases clés surlignées en jaune, comme une fiche de cours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study: calm, very readable, nothing to distract
+   IDEA a printed revision sheet: white pages on tinted paper, key lines marked with a yellow highlighter
+   PICTURE the 128-bit address taken apart (site prefix, subnet, interface), live from an address you type
+   COLOUR sky-tinted paper, white sheets, one action blue, highlighter yellow; red only for attacks
+   TYPE Atkinson Hyperlegible Next everywhere (18px), JetBrains Mono for addresses and commands
+   LAYOUT title + key figures across the top, the address machine full width beneath; one sheet per chapter; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4fd,#0f1a26);--sheet:light-dark(#ffffff,#172434);--ink:light-dark(#1b2930,#e8eef4);--muted:light-dark(#4e5a63,#a9b6c2);
+--line:light-dark(#dfe4ea,#2a3a4c);--blue:light-dark(#1d66b8,#7db4f0);--btn:light-dark(#2377d2,#2f7fd6);--hl:light-dark(#ffdc74,#6b5410);
+--code:light-dark(#f1f4f6,#0f1a26);--red:light-dark(#b23a26,#ff9a87);--redbg:light-dark(#fbebe7,#3a1f1b);--green:light-dark(#14663b,#7fd6a3);--greenbg:light-dark(#e8f4ec,#16352a);
+--site:light-dark(#d7e8fb,#1f3d63);--sub:light-dark(#fff0c2,#5a4713);--iid:light-dark(#e2f2e6,#1d4430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+mark{background:var(--hl);color:inherit;padding:0 .15em;border-radius:3px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.86em}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:36px 0 18px}
+.lede{font-size:20px;max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;padding:8px 0;overflow-x:auto}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:16px;color:var(--ink)}
+.nav a:hover,.nav a:focus-visible{background:var(--sheet);outline:2px solid var(--blue)}
+.sheet{background:var(--sheet);border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:clamp(20px,3.5vw,36px);margin:0 0 22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:18px 0 0}
+.fig1{background:var(--sheet);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px 16px}
+.fig1 b{display:block;font-size:clamp(28px,4vw,36px);line-height:1.1;white-space:nowrap}
+.fig1 span{font-size:15px;color:var(--muted);display:block}
+/* address machine */
+.addr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:18px 0 6px}
+.hx{text-align:center;padding:12px 0;border-radius:8px;font-family:"JetBrains Mono",monospace;font-size:clamp(13px,2.2vw,22px);font-weight:600}
+.hx.s{background:var(--site)}.hx.u{background:var(--sub)}.hx.i{background:var(--iid)}
+.brace{display:grid;grid-template-columns:3fr 1fr 4fr;gap:4px;font-size:15px;text-align:center;color:var(--muted)}
+.brace div{border-top:2px solid var(--line);padding-top:6px}
+.brace b{display:block;color:var(--ink);font-size:16px}
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.tool label{font-size:15px;color:var(--muted);display:block;margin-bottom:4px}
+.tool .f{flex:1 1 320px}
+input[type=text]{width:100%;font:16px "JetBrains Mono",monospace;padding:11px 12px;border:1px solid var(--muted);border-radius:8px;background:var(--sheet);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+button.p{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{font-family:"JetBrains Mono",monospace;font-size:14px;min-height:40px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:14px}
+.out div{background:var(--code);border-radius:8px;padding:10px 12px}
+.out span{display:block;font-size:14px;color:var(--muted)}
+.out b{font-family:"JetBrains Mono",monospace;font-size:16px;overflow-wrap:anywhere}
+.err{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--muted);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:18px}
+.box{border-radius:10px;padding:14px 16px;background:var(--code)}
+.box.r{background:var(--redbg)}.box.g{background:var(--greenbg)}
+.box h3{margin-top:0}
+.box ul,.sheet ul{margin:0;padding-left:1.2em}
+li{margin:0 0 6px}
+/* bars */
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:0 0 10px;font-size:16px}
+.track{height:22px;background:var(--code);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--btn);border-radius:6px}
+.track i.o{background:var(--muted)}
+.bar b{text-align:right;white-space:nowrap}
+.note{font-size:15px;color:var(--muted)}
+/* timeline */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.tl time{font-weight:700;white-space:nowrap}
+.tl li.ctx time{color:var(--muted);font-weight:400}
+/* commands */
+.cmd{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.cmd pre{flex:1;margin:0;background:var(--code);border-radius:8px;padding:10px 12px;font:15px "JetBrains Mono",monospace}
+.cmd button{min-height:40px;font-size:14px}
+/* flashcards */
+.fc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.meter{flex:1 1 200px;height:12px;background:var(--code);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.ok{background:var(--greenbg);border-color:transparent}
+.card .q{font-weight:700}
+.card .a{display:none}
+.card.open .a{display:block}
+.card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.card .row button{min-height:40px;font-size:15px;padding:6px 12px}
+.src li{overflow-wrap:anywhere}
+footer{padding:10px 0 40px;font-size:15px;color:var(--muted)}
+@media(max-width:600px){
+body{font-size:17px}
+.tl li{grid-template-columns:1fr;gap:2px}
+.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .track{grid-column:1/-1;order:3}
+.brace{font-size:13px}.brace b{font-size:14px}
+table{font-size:14px}th,td{padding:7px 5px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) " : ";color:var(--muted);font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){.track i,.meter i{transition:width .5s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>IPv6 : la fiche complète</h1>
+<p class="lede">Il n'y a plus d'adresses IPv4 neuves. En France, ==IPv6 est déjà activé pour 94 % des abonnés fixes== : l'administrateur réseau doit savoir le configurer, le sécuriser et le dépanner.</p>
+<div class="figs">
+<div class="fig1"><b>50,1 %</b><span>des utilisateurs de Google en IPv6, le 28 mars 2026 (1re fois au-dessus de 50 %)</span></div>
+<div class="fig1"><b>94 %</b><span>des clients fixes français ont IPv6 (fin 2025, Arcep)</span></div>
+<div class="fig1"><b>83 %</b><span>des clients mobiles (fin 2025, +13 points en un an)</span></div>
+<div class="fig1"><b>38 %</b><span>seulement des sites web joignables en IPv6</span></div>
+</div>
+</header>
+</div>
+
+<nav class="nav" aria-label="Sections"><div class="wrap"><div class="scroll">
+<a href="#adresse">L'adresse</a><a href="#types">Types</a><a href="#config">Configuration</a><a href="#cohabitation">Avec IPv4</a><a href="#chiffres">Chiffres</a><a href="#chrono">2025–2026</a><a href="#securite">Sécurité</a><a href="#admin">Admin SISR</a><a href="#lab">Lab</a><a href="#cartes">Je m'entraîne</a><a href="#sources">Sources</a>
+</div></div></nav>
+
+<main class="wrap" style="padding-top:22px">
+
+<section class="sheet" id="adresse">
+<h2>Une adresse IPv6 se lit en trois morceaux</h2>
+<p>128 bits, écrits en <b>8 groupes de 4 chiffres hexadécimaux</b> séparés par « : ». Dans une entreprise, le fournisseur donne en général un préfixe <code>/48</code> ; l'admin découpe ensuite un <code>/64</code> par réseau (VLAN).</p>
+<div class="addr" id="addr" aria-live="polite"></div>
+<div class="brace">
+<div><b>Préfixe du site · 48 bits</b>donné par l'opérateur</div>
+<div><b>Sous-réseau · 16</b>choisi par l'admin</div>
+<div><b>Identifiant d'interface · 64 bits</b>la machine sur ce réseau</div>
+</div>
+<div class="tool">
+<div class="f"><label for="in">Tape une adresse (forme complète ou abrégée)</label><input type="text" id="in" value="2001:0db8:0a0b:0012:0000:0000:0000:0001" spellcheck="false" autocomplete="off"></div>
+<button class="p" id="go">Analyser</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="out" id="out"></div>
+<h3>Les 2 règles pour abréger</h3>
+<ul>
+<li>On supprime les <b>zéros en tête</b> de chaque groupe : <code>0db8</code> → <code>db8</code>, <code>0000</code> → <code>0</code>.</li>
+<li>On remplace <mark>une seule suite</mark> de groupes à zéro par <code>::</code> (la plus longue). Deux <code>::</code> rendraient l'adresse ambiguë.</li>
+</ul>
+<p>Exemple : <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> → <code>2001:db8::ff00:42:8329</code></p>
+</section>
+
+<section class="sheet" id="types">
+<h2>Les types d'adresses à connaître par cœur</h2>
+<p>Une carte réseau IPv6 a toujours <b>plusieurs adresses</b> en même temps : au moins une lien-local, et souvent une globale. <mark>Il n'y a plus de broadcast</mark> : il est remplacé par le multicast.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Type</th><th>Préfixe</th><th>Équivalent IPv4</th><th>À retenir</th></tr></thead>
+<tbody>
+<tr><td>Globale (GUA)</td><td><code>2000::/3</code></td><td>Adresse publique</td><td>Routable sur Internet. Commence par 2 ou 3.</td></tr>
+<tr><td>Lien-local</td><td><code>fe80::/10</code></td><td><code>169.254.x.x</code> (APIPA)</td><td>Toujours présente, ne passe pas les routeurs. Sert à NDP et aux routeurs.</td></tr>
+<tr><td>Unique locale (ULA)</td><td><code>fc00::/7</code> (en pratique <code>fd00::/8</code>)</td><td>Privées (<code>192.168.x.x</code>…)</td><td>Réseau interne, non routée sur Internet.</td></tr>
+<tr><td>Multicast</td><td><code>ff00::/8</code></td><td>Broadcast / multicast</td><td><code>ff02::1</code> = tous les nœuds, <code>ff02::2</code> = tous les routeurs.</td></tr>
+<tr><td>Bouclage</td><td><code>::1</code></td><td><code>127.0.0.1</code></td><td>La machine elle-même.</td></tr>
+<tr><td>Non spécifiée</td><td><code>::</code></td><td><code>0.0.0.0</code></td><td>« Pas encore d'adresse ».</td></tr>
+<tr><td>Documentation</td><td><code>2001:db8::/32</code> et <code>3fff::/20</code></td><td><code>192.0.2.0/24</code></td><td>Pour les exemples et les labs. <code>3fff::/20</code> ajouté en 2024 (RFC 9637).</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sheet" id="config">
+<h2>Comment un poste obtient son adresse</h2>
+<p>Le <b>routeur</b> envoie régulièrement des <b>annonces (RA)</b> avec le préfixe du réseau. Selon les drapeaux de l'annonce, le poste se débrouille seul ou demande à un serveur.</p>
+<div class="two">
+<div class="box"><h3>SLAAC (sans serveur)</h3><p>Le poste prend le préfixe <code>/64</code> annoncé et <mark>fabrique lui-même</mark> les 64 bits de fin. Aujourd'hui, ces 64 bits sont aléatoires (adresses « temporaires » pour la vie privée), plus l'ancienne méthode EUI-64 basée sur l'adresse MAC.</p><p>Simple, mais aucun serveur ne garde la trace de qui a quelle adresse.</p></div>
+<div class="box"><h3>DHCPv6</h3><p><b>Avec état</b> (drapeau M) : le serveur attribue l'adresse et garde un journal, comme en IPv4.</p><p><b>Sans état</b> (drapeau O) : l'adresse vient de SLAAC, le serveur donne seulement les options (DNS, domaine).</p><p>La <b>route par défaut</b> vient toujours des annonces RA, jamais de DHCPv6.</p></div>
+</div>
+<h3>NDP remplace ARP</h3>
+<p>Le protocole <b>NDP</b> (Neighbor Discovery), qui passe par <b>ICMPv6</b>, fait le travail d'ARP et plus :</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Message</th><th>Qui l'envoie</th><th>À quoi il sert</th></tr></thead>
+<tbody>
+<tr><td>RS (Router Solicitation)</td><td>Le poste</td><td>« Y a-t-il un routeur ? »</td></tr>
+<tr><td>RA (Router Advertisement)</td><td>Le routeur</td><td>Donne le préfixe, la passerelle et les drapeaux M/O.</td></tr>
+<tr><td>NS (Neighbor Solicitation)</td><td>Le poste</td><td>« Quelle est l'adresse MAC de cette IP ? » et vérification de doublon (DAD).</td></tr>
+<tr><td>NA (Neighbor Advertisement)</td><td>Le voisin</td><td>« C'est moi, voici ma MAC. »</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Conséquence : <mark>on ne bloque jamais tout ICMPv6</mark> sur un pare-feu, sinon le réseau ne fonctionne plus.</p>
+</section>
+
+<section class="sheet" id="cohabitation">
+<h2>IPv4 et IPv6 doivent cohabiter</h2>
+<p>Internet ne bascule pas d'un coup. Les deux protocoles vivent ensemble, et ==l'Arcep n'a fixé aucune date de fin d'IPv4== (certains pays parlent d'un début d'extinction à partir de 2032).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Technique</th><th>Principe</th><th>Où on la voit</th></tr></thead>
+<tbody>
+<tr><td>Double pile (dual stack)</td><td>Chaque machine a une adresse IPv4 <b>et</b> une IPv6. Elle préfère IPv6 quand c'est possible.</td><td>La plupart des réseaux d'entreprise qui migrent.</td></tr>
+<tr><td>NAT64 + DNS64</td><td>Le réseau est en IPv6 seul. Le DNS64 fabrique une fausse adresse IPv6 pour un site IPv4, et le NAT64 traduit.</td><td>Opérateurs mobiles, réseaux IPv6-only.</td></tr>
+<tr><td>464XLAT (CLAT + PLAT)</td><td>Le poste (CLAT) traduit ses paquets IPv4 en IPv6 ; l'opérateur (PLAT) les retraduit en IPv4. Les vieilles applis IPv4 marchent quand même.</td><td>Android, iOS, et <mark>Windows 11 depuis 2026</mark>.</td></tr>
+<tr><td>Option DHCP 108</td><td>Le serveur DHCPv4 dit au poste : « tu peux te passer d'IPv4 ici » (RFC 8925).</td><td>Réseaux « IPv6-mostly ».</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sheet" id="chiffres">
+<h2>La France est en tête, les sites web sont en retard</h2>
+<p>La France est n° 1 sur les 100 pays qui ont le plus d'internautes (74,7 % d'usage fin 2025). Le retard vient des <b>hébergeurs, des sites et des entreprises</b>, pas des opérateurs.</p>
+<div id="bars"></div>
+<p class="note">Sources : baromètre Arcep 2026 (données fin 2025, publié en juillet 2026) et statistiques Google. En gris, l'année précédente.</p>
+</section>
+
+<section class="sheet" id="chrono">
+<h2>Ce qui s'est passé ces deux dernières années</h2>
+<ol class="tl" id="tl"></ol>
+</section>
+
+<section class="sheet" id="securite">
+<h2>Sécurité : le danger, c'est l'IPv6 que personne ne surveille</h2>
+<div class="two">
+<div class="box r"><h3>Les menaces</h3><ul>
+<li><b>CVE-2024-38063</b> (août 2024) : faille Windows notée <b>9,8/10</b>, déclenchée <mark>sans clic par des paquets IPv6</mark>. Corrigée par la mise à jour de Microsoft.</li>
+<li><b>Faux routeur</b> : un attaquant envoie des RA et devient la passerelle de tout le réseau.</li>
+<li><b>mitm6</b> : Windows demande un serveur DHCPv6 au démarrage, même sans IPv6 sur le réseau. L'attaquant répond, se déclare serveur DNS, puis vole et relaie les authentifications NTLM vers Active Directory.</li>
+</ul></div>
+<div class="box g"><h3>Les protections</h3><ul>
+<li>Appliquer les <b>mises à jour</b> (la vraie correction de la CVE).</li>
+<li>Activer <b>RA Guard</b> et <b>DHCPv6 Guard</b> sur les commutateurs.</li>
+<li>Exiger la <b>signature SMB et LDAP</b> et limiter NTLM.</li>
+<li>Mettre <code>ms-DS-MachineAccountQuota</code> à 0 dans l'AD.</li>
+<li>Écrire des règles de pare-feu <b>IPv6 en plus</b> des règles IPv4.</li>
+</ul></div>
+</div>
+<h3>Faut-il désactiver IPv6 ? Le débat</h3>
+<p><b>Microsoft</b> (article KB 929852) : ne pas désactiver IPv6 ; si besoin, choisir plutôt « préférer IPv4 » (valeur <code>0x20</code> de <code>DisabledComponents</code>). Microsoft ne teste pas Windows avec IPv6 désactivé.</p>
+<p><b>Les guides CIS</b> (niveau 2) demandent au contraire de le désactiver (<code>0xFF</code>). ==Ma position : le configurer et le surveiller plutôt que le couper==, surtout sur un contrôleur de domaine.</p>
+</section>
+
+<section class="sheet" id="admin">
+<h2>La check-list de l'admin SISR</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Domaine</th><th>Ce qu'on fait</th></tr></thead>
+<tbody>
+<tr><td>Plan d'adressage</td><td>Un <code>/64</code> par VLAN, documenté dans l'inventaire (comme le plan IPv4).</td></tr>
+<tr><td>Active Directory</td><td>Laisser IPv6 actif sur les contrôleurs de domaine ; vérifier les enregistrements DNS dynamiques.</td></tr>
+<tr><td>DNS</td><td>Enregistrements <code>AAAA</code> et zones inverses <code>ip6.arpa</code>.</td></tr>
+<tr><td>Attribution</td><td>Choisir SLAAC ou DHCPv6 (avec ou sans état) et régler les drapeaux M/O du routeur.</td></tr>
+<tr><td>Pare-feu</td><td>Règles IPv6 en plus d'IPv4 ; laisser passer l'ICMPv6 utile (NDP, « paquet trop grand »).</td></tr>
+<tr><td>Commutateurs</td><td>RA Guard, DHCPv6 Guard.</td></tr>
+<tr><td>Supervision</td><td>Surveiller les deux protocoles : un poste peut sortir en IPv6 même si IPv4 est filtré.</td></tr>
+<tr><td>VPN</td><td>Faire passer IPv6 dans le tunnel, ou le bloquer, pour éviter une <b>fuite IPv6</b>.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sheet" id="lab">
+<h2>À tester dans mon lab Proxmox</h2>
+<div class="two">
+<div><h3>Expériences</h3><ul>
+<li>Activer IPv6 sur le pont <code>vmbr0</code> et vérifier qu'une VM reçoit une adresse globale de la box (SLAAC).</li>
+<li>Vérifier que mon DNS bloqueur de pubs répond aussi en IPv6, sinon les pubs passent par IPv6.</li>
+<li>Tester une fuite IPv6 avec le VPN allumé.</li>
+<li>Sur un poste Windows du domaine, repérer les adresses <code>fe80::</code> et le serveur DHCPv6.</li>
+</ul></div>
+<div><h3>Commandes</h3><div id="cmds"></div></div>
+</div>
+</section>
+
+<section class="sheet" id="cartes">
+<h2>Je m'entraîne avant l'oral</h2>
+<div class="fc-top">
+<span id="score" style="font-weight:700">0 / 0 sues</span>
+<div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+<button id="only">Seulement « à revoir »</button>
+<button id="reset">Tout recommencer</button>
+</div>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="sheet">
+<h2>Le lien avec mes compétences</h2>
+<ul>
+<li><b>C1 – Gérer le patrimoine informatique</b> : plan d'adressage IPv6 documenté.</li>
+<li><b>C2 – Répondre aux incidents</b> : dépanner un poste qui sort en IPv6 ou qui reçoit un faux routeur.</li>
+<li><b>C3 – Présence en ligne</b> : rendre un site joignable en IPv6 (enregistrement <code>AAAA</code>).</li>
+<li><b>C5 – Mettre à disposition un service</b> : tester le service depuis un client IPv6.</li>
+<li><b>C6 – Développement professionnel</b> : la méthode de veille elle-même.</li>
+</ul>
+<h3>Mon avis en trois phrases</h3>
+<p>IPv6 est déjà majoritaire chez les particuliers en France, mais les entreprises et les hébergeurs sont en retard parce que leur réseau IPv4 avec NAT « marche ». Le vrai risque n'est pas d'adopter IPv6, c'est de ==l'ignorer alors qu'il est déjà actif== sur tous les postes. En entreprise, je commencerais par une double pile bien filtrée et supervisée.</p>
+</section>
+
+<section class="sheet" id="sources">
+<h2>Sources vérifiées</h2>
+<p class="note">Consultées le 9 décembre 2026.</p>
+<ul class="src">
+<li><a href="https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html">Arcep : baromètre annuel de la transition vers IPv6</a> (éditions 2025 et 2026)</li>
+<li><a href="https://www.arcep.fr/la-regulation/grands-dossiers-internet-et-numerique/lipv6/taskforce-ipv6-atelier-avancee-ipv6-france-27-janvier-2026.html">Arcep : atelier IPv6 du 27 janvier 2026</a></li>
+<li><a href="https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-7.html">Arcep : obligation IPv6 pour les fréquences 5G</a></li>
+<li><a href="https://www.google.com/intl/fr/ipv6/statistics.html">Google : statistiques IPv6</a> et <a href="https://blog.apnic.net/2026/04/28/google-hits-50-ipv6">APNIC : « Google hits 50% IPv6 »</a></li>
+<li><a href="https://www.ripe.net/about-us/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/">RIPE NCC : fin des adresses IPv4 (25/11/2019)</a></li>
+<li><a href="https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/">AWS : facturation des IPv4 publiques</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38063">Microsoft MSRC : CVE-2024-38063</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/troubleshoot/windows-server/networking/configure-ipv6-in-windows">Microsoft : configurer IPv6 dans Windows (KB 929852)</a></li>
+<li><a href="https://techcommunity.microsoft.com/blog/networkingblog/windows-clat-is-now-generally-available/4566348">Microsoft : Windows CLAT disponible</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9637.html">RFC 9637 (préfixe 3fff::/20)</a> et <a href="https://www.rfc-editor.org/rfc/rfc8925.html">RFC 8925 (option 108)</a></li>
+<li><a href="https://www.whitehouse.gov/wp-content/uploads/2020/11/M-21-07.pdf">Mémo américain OMB M-21-07</a></li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Fiche de veille IPv6 · BTS SIO option SISR · décembre 2026</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ==surligné== dans le HTML fixe */
+document.querySelectorAll('.lede,p,li,td').forEach(el=>{if(el.innerHTML.includes('=='))el.innerHTML=el.innerHTML.replace(/==(.+?)==/g,'<mark>$1</mark>')});
+
+/* ---------- address machine ---------- */
+function expand(raw){
+  let s=raw.trim().toLowerCase().replace(/\/\d+$/,'');
+  if(!/^[0-9a-f:]+$/.test(s))return null;
+  const n=s.split('::').length-1;
+  let g;
+  if(n>1)return null;
+  if(n===1){
+    const [a,b]=s.split('::');const A=a?a.split(':'):[];const B=b?b.split(':'):[];
+    const miss=8-A.length-B.length;if(miss<1)return null;
+    g=[...A,...Array(miss).fill('0'),...B];
+  }else g=s.split(':');
+  if(g.length!==8||g.some(x=>!/^[0-9a-f]{1,4}$/.test(x)))return null;
+  return g.map(x=>x.padStart(4,'0'));
+}
+function compress(g){
+  const s=g.map(x=>x.replace(/^0+(?=.)/,''));
+  let bi=-1,bl=0,i=0;
+  while(i<8){if(s[i]==='0'){let j=i;while(j<8&&s[j]==='0')j++;if(j-i>bl){bi=i;bl=j-i}i=j}else i++}
+  if(bl<2)return s.join(':');
+  return s.slice(0,bi).join(':')+'::'+s.slice(bi+bl).join(':');
+}
+function kind(g){
+  const f=parseInt(g[0],16),h=parseInt(g[1],16);
+  if(g.every(x=>x==='0000'))return['Non spécifiée','::'];
+  if(g.slice(0,7).every(x=>x==='0000')&&g[7]==='0001')return['Bouclage','::1'];
+  if((f&0xffc0)===0xfe80)return['Lien-local','fe80::/10'];
+  if((f&0xfe00)===0xfc00)return['Unique locale (ULA)','fc00::/7'];
+  if((f&0xff00)===0xff00)return['Multicast','ff00::/8'];
+  if(f===0x2001&&h===0x0db8)return['Documentation','2001:db8::/32'];
+  if(f===0x3fff&&(h&0xf000)===0)return['Documentation','3fff::/20'];
+  if((f&0xe000)===0x2000)return['Globale (publique)','2000::/3'];
+  return['Autre / réservée','—'];
+}
+function analyse(){
+  const v=$('in').value;const g=expand(v);
+  if(!g){$('out').innerHTML='<div><span>Résultat</span><b class="err">Adresse invalide : 8 groupes hexadécimaux, et un seul « :: ».</b></div>';return}
+  $('addr').innerHTML=g.map((x,i)=>`<div class="hx ${i<3?'s':i<4?'u':'i'}">${esc(x)}</div>`).join('');
+  const [k,p]=kind(g);
+  $('out').innerHTML=[['Forme abrégée',compress(g)],['Forme complète',g.join(':')],['Type',k],['Préfixe du type',p],['Réseau /64',compress([...g.slice(0,4),'0000','0000','0000','0000'])+'/64']].map(([a,b])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('');
+}
+const ex=['2001:db8:0:12::1','fe80::1a2b:3cff:fe4d:5e6f','fd12:3456:789a:1::20','ff02::1','::1','3fff:0:0:a::b'];
+$('chips').innerHTML='<span class="note" style="align-self:center">Exemples :</span>'+ex.map(e=>`<button type="button" data-e="${esc(e)}">${esc(e)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('in').value=b.dataset.e;analyse()});
+$('go').addEventListener('click',analyse);
+$('in').addEventListener('keydown',e=>{if(e.key==='Enter')analyse()});
+analyse();
+
+/* ---------- bars ---------- */
+const bars=[['Clients fixes',94,87],['Clients mobiles',83,70],['Usage national (France)',74.7,null],['Google, monde (28/03/2026)',50.1,null],['Sites web',38,null],['Serveurs de messagerie',25,null]];
+$('bars').innerHTML=bars.map(([l,v,o])=>`<div class="bar"><span>${esc(l)}</span><div class="track" title="${o?'fin 2024 : '+o+' %':''}">${o?`<i class="o" style="width:${o}%;height:6px"></i>`:''}<i style="width:${v}%${o?';height:16px':''}"></i></div><b>${String(v).replace('.',',')} %${o?`<span class="note" style="display:block;font-weight:400">+${v-o} pts</span>`:''}</b></div>`).join('');
+
+/* ---------- timeline ---------- */
+const tl=[
+['25 nov. 2019','Contexte : le RIPE NCC (registre européen) attribue son dernier bloc IPv4. Depuis, une adresse IPv4 s\'achète ou se loue.',1],
+['2020','Contexte : l\'Arcep impose IPv6 aux opérateurs qui obtiennent les fréquences 5G (3,4–3,8 GHz). Aux États-Unis, le mémo M-21-07 vise 80 % d\'équipements fédéraux en IPv6 seul fin 2025.',1],
+['1er fév. 2024','AWS facture chaque adresse IPv4 publique 0,005 $ de l\'heure, soit environ 43,80 $ par an.',1],
+['13 août 2024','Microsoft corrige la CVE-2024-38063 (9,8/10), une faille Windows exploitable par des paquets IPv6.',1],
+['août 2024','La RFC 9637 ajoute le préfixe de documentation 3fff::/20.',1],
+['21 juin 2025','Google mesure 49,56 % d\'utilisateurs en IPv6 : le cap des 50 % est presque atteint.'],
+['juillet 2025','Baromètre Arcep (données fin 2024) : 87 % des clients fixes et 70 % des mobiles ont IPv6.'],
+['oct. 2025','Aucune administration fédérale américaine n\'a annoncé publiquement avoir atteint l\'objectif de 80 % (selon HSToday).'],
+['27 janv. 2026','Atelier Arcep sur IPv6 : le but est d\'arrêter un jour IPv4, pas de garder les deux protocoles. Les entreprises et le Wi-Fi public sont en retard.'],
+['28 mars 2026','Pour la 1re fois, plus de la moitié des utilisateurs de Google passe par IPv6 (50,1 %). Le chiffre oscille depuis entre 45 et 50 %.'],
+['2026','Windows 11 25H2 intègre CLAT (464XLAT) : les applis IPv4 fonctionnent sur un réseau IPv6 seul.'],
+['juillet 2026','Baromètre Arcep (données fin 2025) : 94 % des clients fixes, 83 % des mobiles, mais seulement 38 % des sites web et 25 % des serveurs mail. Quasi tout le grand public en IPv6 prévu fin 2027–2028.']
+];
+$('tl').innerHTML=tl.map(([d,t,c])=>`<li class="${c?'ctx':''}"><time>${esc(d)}</time><span>${esc(t)}</span></li>`).join('');
+
+/* ---------- commands ---------- */
+const cmds=[['Linux : mes adresses','ip -6 addr'],['Linux : mes routes','ip -6 route'],['Linux : mes voisins (NDP)','ip -6 neigh'],['Windows : tout voir','ipconfig /all'],['Tester la connectivité','ping -6 ipv6.google.com'],['Interroger un AAAA','nslookup -type=AAAA google.fr'],['Windows : préfixes','netsh interface ipv6 show prefixpolicies']];
+$('cmds').innerHTML=cmds.map(([l,c],i)=>`<div class="note">${esc(l)}</div><div class="cmd"><pre>${esc(c)}</pre><button type="button" data-c="${i}">Copier</button></div>`).join('')+'<p class="note">Test en ligne : <a href="https://test-ipv6.com">test-ipv6.com</a></p>';
+$('cmds').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(cmds[b.dataset.c][1]);b.textContent='Copié'}catch(_){b.textContent='Sélectionne le texte'}setTimeout(()=>b.textContent='Copier',1500)});
+
+/* ---------- flashcards ---------- */
+const Q=[
+['Combien de bits dans une adresse IPv6 ?','128 bits, en 8 groupes de 16 bits (4 chiffres hexadécimaux).'],
+['Abrège 2001:0db8:0000:0000:0000:0000:0000:0001','2001:db8::1'],
+['Pourquoi n\'a-t-on droit qu\'à un seul « :: » ?','Sinon on ne saurait pas combien de groupes de zéros chacun remplace : l\'adresse serait ambiguë.'],
+['Quel préfixe pour une adresse lien-local ?','fe80::/10. Elle existe toujours et ne traverse pas les routeurs.'],
+['Quel est l\'équivalent des adresses privées IPv4 ?','Les ULA, fc00::/7 (en pratique fd00::/8).'],
+['Qu\'est-ce qui remplace le broadcast ?','Le multicast, par exemple ff02::1 (tous les nœuds du lien).'],
+['Quel protocole remplace ARP ?','NDP (Neighbor Discovery), qui passe par ICMPv6 : messages NS et NA.'],
+['Différence entre SLAAC et DHCPv6 avec état ?','SLAAC : le poste fabrique son adresse à partir du préfixe annoncé. DHCPv6 avec état : un serveur attribue l\'adresse et garde une trace.'],
+['D\'où vient la passerelle par défaut en IPv6 ?','Des annonces de routeur (RA), jamais de DHCPv6.'],
+['Quelle taille de préfixe pour un réseau local ?','/64 (un par VLAN). Un site reçoit en général un /48 ou un /56.'],
+['Le NAT disparaît : est-ce moins sûr ?','Non, le NAT n\'a jamais été une protection. C\'est le pare-feu qui protège, il faut des règles IPv6.'],
+['Pourquoi ne pas bloquer tout ICMPv6 ?','NDP et la découverte de la taille maximale des paquets en ont besoin : le réseau ne marcherait plus.'],
+['Faut-il désactiver IPv6 sur Windows Server ?','Microsoft le déconseille (KB 929852) ; il propose plutôt de préférer IPv4 (0x20). Mieux vaut le configurer et le surveiller.'],
+['Qu\'est-ce que l\'attaque mitm6 ?','Un faux serveur DHCPv6 se déclare serveur DNS des postes Windows, puis relaie leurs authentifications NTLM vers l\'Active Directory.'],
+['Comment se protéger d\'un faux routeur ?','RA Guard (et DHCPv6 Guard) sur les commutateurs.'],
+['Comment un poste IPv6 seul joint-il un site IPv4 ?','Par NAT64 + DNS64, ou par 464XLAT (CLAT sur le poste, PLAT chez l\'opérateur).'],
+['Quel taux d\'IPv6 chez les clients fixes français fin 2025 ?','94 % (83 % sur mobile), selon le baromètre Arcep 2026.'],
+['Quand Google a-t-il dépassé 50 % d\'IPv6 ?','Le 28 mars 2026 (50,1 %), pour la première fois.'],
+['Quel maillon est le plus en retard en France ?','Les hébergeurs et les sites : 38 % des sites web et 25 % des serveurs mail en IPv6.'],
+['Quelle faille de 2024 touchait la pile IPv6 de Windows ?','CVE-2024-38063, notée 9,8/10, exploitable sans clic par des paquets IPv6. Corrigée en août 2024.']
+];
+const KEY='fiche-ipv6-sues';
+let known=new Set(),only=false;
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(_){}};
+function renderCards(){
+  const list=Q.map((q,i)=>[q,i]).filter(([,i])=>!only||!known.has(i));
+  $('cards').innerHTML=list.length?list.map(([[q,a],i])=>`<div class="card${known.has(i)?' ok':''}" data-i="${i}"><div class="q">${esc(q)}</div><div class="a">${esc(a)}</div><div class="row"><button type="button" data-a="show">Voir la réponse</button><button type="button" data-a="know">${known.has(i)?'À revoir':'Je sais'}</button></div></div>`).join(''):'<p>Tout est su. Bravo ! Clique sur « Tout recommencer » pour réviser à nouveau.</p>';
+  $('score').textContent=`${known.size} / ${Q.length} sues`;
+  $('meter').style.width=(known.size/Q.length*100)+'%';
+  $('only').textContent=only?'Toutes les cartes':'Seulement « à revoir »';
+}
+$('cards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.card');const i=+c.dataset.i;
+  if(b.dataset.a==='show'){c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Cacher la réponse':'Voir la réponse';return}
+  known.has(i)?known.delete(i):known.add(i);save();renderCards()});
+$('only').addEventListener('click',()=>{only=!only;renderCards()});
+$('reset').addEventListener('click',()=>{known.clear();save();renderCards()});
+renderCards();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDC - Théâtre - Contact</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-mdc">MDC</div>
+            <div class="logo-activite">Théâtre</div>
+        </div>
+        <p class="slogan">Découvrez l'art de la scène</p>
+    </header>
+
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="presentation.html">Présentation</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="planning.html">Planning</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="contact.html" class="actif">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Contactez-nous</h2>
+
+        <section class="coordonnees">
+            <h3>Coordonnées</h3>
+            <p><strong>Responsable :</strong> Marie Dubois</p>
+            <p><strong>Email :</strong> theatre@mdc.fr</p>
+            <p><strong>Téléphone :</strong> 04 66 12 34 56</p>
+            <p><strong>Adresse :</strong> Maison De la Culture, 10 rue des Arts, 30000 Nîmes</p>
+        </section>
+
+        <section class="formulaire-contact">
+            <h3>Formulaire de contact</h3>
+            <form id="form-contact" onsubmit="return validerContact(event)">
+                <div class="form-groupe">
+                    <label for="nom-contact">Nom <span class="obligatoire">*</span></label>
+                    <input type="text" id="nom-contact" name="nom-contact" required>
+                    <span class="erreur" id="erreur-nom-contact"></span>
+                </div>
+
+                <div class="form-groupe">
+                    <label for="email-contact">Email <span class="obligatoire">*</span></label>
+                    <input type="email" id="email-contact" name="email-contact" required>
+                    <span class="erreur" id="erreur-email-contact"></span>
+                </div>
+
+                <div class="form-groupe">
+                    <label for="sujet">Sujet <span class="obligatoire">*</span></label>
+                    <input type="text" id="sujet" name="sujet" required>
+                    <span class="erreur" id="erreur-sujet"></span>
+                </div>
+
+                <div class="form-groupe">
+                    <label for="message">Message <span class="obligatoire">*</span></label>
+                    <textarea id="message" name="message" rows="6" required></textarea>
+                    <span class="erreur" id="erreur-message"></span>
+                </div>
+
+                <button type="submit" class="btn-soumettre">Envoyer</button>
+            </form>
+
+            <div id="message-confirmation-contact" class="confirmation"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Maison De la Culture - Atelier Théâtre</p>
+        <p><a href="contact.html">Contactez-nous</a> | <a href="#confidentialite">Confidentialité</a></p>
+    </footer>
+
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

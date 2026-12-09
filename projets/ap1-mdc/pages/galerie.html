@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDC - Théâtre - Galerie</title>
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-mdc">MDC</div>
+            <div class="logo-activite">Théâtre</div>
+        </div>
+        <p class="slogan">Découvrez l'art de la scène</p>
+    </header>
+
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="../index.html">Accueil</a></li>
+            <li><a href="presentation.html">Présentation</a></li>
+            <li><a href="galerie.html" class="actif">Galerie</a></li>
+            <li><a href="planning.html">Planning</a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Galerie photos</h2>
+        <p>Découvrez nos spectacles et nos moments de répétitions en images.</p>
+
+        <div class="galerie">
+            <div class="photo-item">
+                <img src="../images/spectacle1-large.jpg" alt="Spectacle Le Cid - 2024" onclick="ouvrirLightbox('../images/spectacle1-large.jpg', 'Spectacle Le Cid - Juin 2024')">
+                <p class="legende">Spectacle Le Cid - Juin 2024</p>
+            </div>
+
+            <div class="photo-item">
+                <img src="../images/spectacle2-large.jpg" alt="Répétition collective" onclick="ouvrirLightbox('../images/spectacle2-large.jpg', 'Répétition collective - Mars 2024')">
+                <p class="legende">Répétition collective - Mars 2024</p>
+            </div>
+
+            <div class="photo-item">
+                <img src="../images/spectacle3-large.jpg" alt="Improvisation théâtrale" onclick="ouvrirLightbox('../images/spectacle3-large.jpg', 'Atelier d\'improvisation - Janvier 2024')">
+                <p class="legende">Atelier d'improvisation - Janvier 2024</p>
+            </div>
+
+            <div class="photo-item">
+                <img src="../images/spectacle4-large.jpg" alt="Spectacle Molière" onclick="ouvrirLightbox('../images/spectacle4-large.jpg', 'Hommage à Molière - Décembre 2023')">
+                <p class="legende">Hommage à Molière - Décembre 2023</p>
+            </div>
+
+            <div class="photo-item">
+                <img src="../images/spectacle5-large.jpg" alt="Scène finale" onclick="ouvrirLightbox('../images/spectacle5-large.jpg', 'Scène finale - Spectacle 2023')">
+                <p class="legende">Scène finale - Spectacle 2023</p>
+            </div>
+
+            <div class="photo-item">
+                <img src="../images/spectacle6-large.jpg" alt="Cours débutants" onclick="ouvrirLightbox('../images/spectacle6-large.jpg', 'Cours débutants - Septembre 2023')">
+                <p class="legende">Cours débutants - Septembre 2023</p>
+            </div>
+        </div>
+
+        <div id="lightbox" class="lightbox">
+            <span class="fermer-lightbox" onclick="fermerLightbox()">&times;</span>
+            <img id="lightbox-image" src="" alt="">
+            <p id="lightbox-legende"></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Maison De la Culture - Atelier Théâtre</p>
+        <p><a href="contact.html">Contactez-nous</a> | <a href="#confidentialite">Confidentialité</a></p>
+    </footer>
+
+    <script src="../javascript/script.js"></script>
+</body>
+</html>
