@@ -95,7 +95,7 @@
     const progress = [
       ["Compétences expliquées", "competences.html", compDone, D.competences.length],
       ["Compétences démontrées", "competences.html#synthese", compShown, D.competences.length],
-      ["Réalisations rédigées", "realisations.html", D.realisations.filter((x) => x.statut === "fait").length, D.realisations.length],
+      ["Réalisations terminées", "realisations.html", D.realisations.filter((x) => x.statut === "fait").length, D.realisations.length],
       ["Stages rédigés", "stages.html", D.stages.filter((x) => x.statut === "fait").length, D.stages.length],
       ["Tutos publiés", "tutos.html", D.tutos.filter((x) => x.statut === "fait").length, D.tutos.length]
     ];
