@@ -1004,44 +1004,103 @@ window.PORTFOLIO = {
 
   /* ---------- Veille technologique ---------- */
   veille: {
-    sujet: "Remplacer les mots de passe : MFA et passkeys en entreprise",
+    sujet: "IPv6 : où en est la transition, et ce que ça change pour l'administrateur réseau",
+    fiche: { label: "Ouvrir ma fiche de révision IPv6", href: "fiches-revision/fiche-ipv6.html" },
     competences: {
-      c6: "Mise en place d'outils et d'une méthode de veille, avec une note de synthèse publiée chaque mois."
+      c6: "Veille sur IPv6 : sources officielles datées et vérifiées, rangées dans une frise chronologique et une fiche de révision."
     },
     pourquoi: [
-      "La majorité des incidents que j'ai vus en stage partaient d'un mot de passe : compte bloqué, réutilisé ou volé par hameçonnage.",
-      "Le sujet évolue vite : les grands éditeurs (Microsoft, Google, Apple) proposent désormais les passkeys à leurs utilisateurs.",
-      "Il touche directement l'administrateur systèmes : annuaire, politique de sécurité, accompagnement des utilisateurs."
+      "Il n'y a plus d'adresses IPv4 neuves en Europe depuis 2019 : pour un administrateur réseau, IPv6 n'est plus une option.",
+      "En France, ==94 % des abonnés fixes ont déjà IPv6== : il est actif sur les postes, même quand personne ne l'a configuré.",
+      "Ça rejoint mes projets : plan d'adressage, DHCP Kea, DNS Bind9 et pare-feu OPNsense dans l'AP3, et mon lab Proxmox."
     ],
     outils: [
-      { nom: "Feedly", usage: "Agrégateur RSS : CERT-FR, blog de l'ANSSI, IT-Connect, LeMagIT, blog FIDO Alliance." },
-      { nom: "Google Alertes", usage: "Alertes sur « passkey entreprise », « FIDO2 Active Directory », « MFA hameçonnage »." },
-      { nom: "Notion", usage: "Une fiche par article retenu : source, date, résumé en 3 lignes, ce que ça change pour un admin." },
-      { nom: "Lab Proxmox", usage: "Tester moi-même ce que je lis, par exemple une clé FIDO2 sur un compte de test." }
+      { nom: "Sites officiels", usage: "Arcep, RIPE NCC, Microsoft, RFC Editor : les chiffres et les textes d'origine." },
+      { nom: "IT-Connect", usage: "Articles et tutos en français pour comprendre et configurer." },
+      { nom: "YouTube", usage: "Vidéos pour comprendre le fonctionnement (SLAAC, NDP, double pile)." },
+      { nom: "Lab Proxmox", usage: "Tester moi-même ce que je lis : adresses des VM, DNS, fuite IPv6 du VPN." },
+      { nom: "Ma fiche IPv6", usage: "Je range ce que j'ai appris, avec des cartes question-réponse pour réviser avant l'oral." }
     ],
     methode: [
-      { etape: "Collecter", detail: "10 minutes par jour sur Feedly, sources classées par fiabilité (officielles, presse spécialisée, blogs)." },
-      { etape: "Trier", detail: "Je garde un article seulement s'il apporte un fait nouveau et vérifiable." },
-      { etape: "Vérifier", detail: "Je recoupe avec la source d'origine (norme, documentation de l'éditeur, avis de l'ANSSI)." },
-      { etape: "Synthétiser", detail: "Une fiche Notion par article, puis une note de synthèse publiée ici chaque mois." }
+      { etape: "Collecter", detail: "Je lis les actus réseau (IT-Connect, YouTube) et je note chaque info sur IPv6." },
+      { etape: "Vérifier", detail: "Je remonte à la source d'origine (baromètre Arcep, avis Microsoft, RFC) et je note sa date." },
+      { etape: "Ranger", detail: "Chaque source va dans la frise ci-dessous, avec ce qu'elle m'a appris et le lien pour la consulter." },
+      { etape: "Tester", detail: "Ce qui touche à la configuration, je l'essaie dans mon lab." }
     ],
     decouvertes: [
       {
-        date: "2026-10",
-        titre: "FIDO2 rend l'hameçonnage classique inefficace",
-        resume:
-          "Avec FIDO2 (WebAuthn du W3C et CTAP de la FIDO Alliance), la clé privée ne quitte jamais l'appareil et la signature est liée au nom du site. Une fausse page de connexion ne peut donc rien récupérer d'utile.",
-        source: { label: "W3C : Web Authentication", href: "https://www.w3.org/TR/webauthn-2/" }
+        date: "2019-11-25",
+        titre: "L'Europe n'a plus d'adresses IPv4 neuves",
+        resume: "Le RIPE NCC, registre européen, attribue son dernier bloc IPv4. Depuis, une adresse IPv4 s'achète ou se loue.",
+        source: { label: "RIPE NCC : fin des adresses IPv4", href: "https://www.ripe.net/about-us/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/", type: "Organisme officiel" }
       },
       {
-        date: "2026-11",
-        titre: "Les passkeys, des identifiants FIDO synchronisés",
-        resume:
-          "Une passkey est un identifiant FIDO que le système (Apple, Google, Microsoft) synchronise entre les appareils de l'utilisateur. C'est plus simple à adopter qu'une clé physique, mais l'entreprise dépend alors du compte cloud de l'utilisateur.",
-        source: { label: "FIDO Alliance : Passkeys", href: "https://fidoalliance.org/passkeys/" }
+        date: "2020-10",
+        titre: "L'option DHCP 108 pour se passer d'IPv4",
+        resume: "Le serveur DHCPv4 peut dire au poste « tu peux te passer d'IPv4 ici ». C'est la base des réseaux « IPv6-mostly ».",
+        source: { label: "RFC 8925", href: "https://www.rfc-editor.org/rfc/rfc8925.html", type: "Norme" }
+      },
+      {
+        date: "2020-11",
+        titre: "Les États-Unis fixent un objectif IPv6 seul",
+        resume: "Le mémo M-21-07 vise ==80 % d'équipements fédéraux en IPv6 seul fin 2025==. En octobre 2025, aucune administration n'avait annoncé l'avoir atteint.",
+        source: { label: "Mémo américain OMB M-21-07", href: "https://www.whitehouse.gov/wp-content/uploads/2020/11/M-21-07.pdf", type: "Texte officiel" }
+      },
+      {
+        date: "2023-07",
+        titre: "AWS fait payer les adresses IPv4 publiques",
+        resume: "À partir du 1er février 2024, chaque IPv4 publique coûte 0,005 $ de l'heure, soit environ 43,80 $ par an. IPv4 devient un coût pour les entreprises.",
+        source: { label: "AWS : facturation des IPv4 publiques", href: "https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/", type: "Éditeur" }
+      },
+      {
+        date: "2024-08-13",
+        titre: "Une faille Windows critique passe par IPv6",
+        resume: "La CVE-2024-38063, notée 9,8/10, se déclenche sans clic avec des paquets IPv6. La vraie protection, c'est la mise à jour, pas la désactivation d'IPv6.",
+        source: { label: "Microsoft MSRC : CVE-2024-38063", href: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38063", type: "Éditeur" }
+      },
+      {
+        date: "2024-08",
+        titre: "Un nouveau préfixe pour la documentation",
+        resume: "La RFC 9637 ajoute `3fff::/20` à `2001:db8::/32` pour les exemples et les labs.",
+        source: { label: "RFC 9637", href: "https://www.rfc-editor.org/rfc/rfc9637.html", type: "Norme" }
+      },
+      {
+        date: "2025-07",
+        titre: "Baromètre Arcep 2025 : 87 % des clients fixes",
+        resume: "Données fin 2024 : 87 % des clients fixes et 70 % des clients mobiles ont IPv6 en France.",
+        source: { label: "Arcep : baromètre de la transition vers IPv6", href: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html", type: "Organisme officiel" }
+      },
+      {
+        date: "2026-01-27",
+        titre: "L'Arcep vise un jour la fin d'IPv4",
+        resume: "Atelier IPv6 de l'Arcep : le but est d'arrêter IPv4 un jour, pas de garder les deux protocoles. ==Les entreprises et le Wi-Fi public sont en retard.==",
+        source: { label: "Arcep : atelier IPv6 du 27 janvier 2026", href: "https://www.arcep.fr/la-regulation/grands-dossiers-internet-et-numerique/lipv6/taskforce-ipv6-atelier-avancee-ipv6-france-27-janvier-2026.html", type: "Organisme officiel" }
+      },
+      {
+        date: "2026-04-28",
+        titre: "Google dépasse 50 % d'IPv6",
+        resume: "Le 28 mars 2026, pour la première fois, plus de la moitié des utilisateurs de Google passe par IPv6 (50,1 %).",
+        source: { label: "APNIC : « Google hits 50% IPv6 »", href: "https://blog.apnic.net/2026/04/28/google-hits-50-ipv6", type: "Organisme officiel" }
+      },
+      {
+        date: "2026",
+        titre: "Windows 11 intègre CLAT (464XLAT)",
+        resume: "Les applications IPv4 fonctionnent sur un réseau IPv6 seul : Windows rattrape Android et iOS.",
+        source: { label: "Microsoft : Windows CLAT disponible", href: "https://techcommunity.microsoft.com/blog/networkingblog/windows-clat-is-now-generally-available/4566348", type: "Éditeur" }
+      },
+      {
+        date: "2026-07",
+        titre: "Baromètre Arcep 2026 : 94 % des clients fixes",
+        resume: "Données fin 2025 : 94 % des clients fixes et 83 % des mobiles, mais ==seulement 38 % des sites web== et 25 % des serveurs mail. Le retard vient des hébergeurs et des entreprises.",
+        source: { label: "Arcep : baromètre de la transition vers IPv6", href: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html", type: "Organisme officiel" }
       }
     ],
+    references: [
+      { label: "Google : statistiques IPv6 (mises à jour chaque jour)", href: "https://www.google.com/intl/fr/ipv6/statistics.html" },
+      { label: "Microsoft : configurer IPv6 dans Windows (KB 929852)", href: "https://learn.microsoft.com/fr-fr/troubleshoot/windows-server/networking/configure-ipv6-in-windows" },
+      { label: "Arcep : obligation IPv6 pour les fréquences 5G", href: "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-7.html" }
+    ],
     synthese:
-      "Pour une PME, la piste la plus réaliste est d'activer d'abord ==une MFA résistante à l'hameçonnage pour les comptes administrateurs==, puis d'étendre aux utilisateurs. Il me reste à tester l'intégration avec un Active Directory local."
+      "IPv6 est déjà majoritaire chez les particuliers en France, mais les entreprises et les hébergeurs sont en retard parce que leur réseau IPv4 avec NAT « marche ». Le vrai risque n'est pas d'adopter IPv6, c'est de ==l'ignorer alors qu'il est déjà actif== sur tous les postes. En entreprise, je commencerais par une double pile bien filtrée et supervisée."
   }
 };

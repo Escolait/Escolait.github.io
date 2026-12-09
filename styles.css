@@ -380,16 +380,25 @@ a.tuto-title { color: var(--link); }
 .method li:first-child { padding-top: 2px; }
 .method li:last-child { border-bottom: 0; }
 .method p { margin-top: 2px; }
-.notes { display: grid; gap: 16px; }
-.notes li.sheet { display: grid; grid-template-columns: 76px 1fr; gap: 22px; padding: 24px; }
-.notes h3 { margin: 0; font-size: 19px; }
-.notes p { margin-top: 6px; max-width: 64ch; }
-.date-badge {
-  display: flex; flex-direction: column; align-self: start; overflow: hidden;
-  border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-2); text-align: center;
+
+/* frise des sources : une ligne verticale, un point par source, regroupées par année */
+.frise-year + .frise-year { margin-top: 28px; }
+.frise-year > h3 { font-size: 22px; font-variant-numeric: tabular-nums; }
+.frise-year > ol { margin-top: 10px; border-left: 2px solid var(--hairline); margin-left: 7px; }
+.frise-item { position: relative; padding: 0 0 26px 26px; }
+.frise-item:last-child { padding-bottom: 4px; }
+.frise-item::before {
+  content: ""; position: absolute; left: -8px; top: 7px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--surface); box-shadow: inset 0 0 0 3px var(--primary);
 }
-.date-month { background: var(--red); color: var(--white); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 0; }
-.date-year { font-size: 20px; font-weight: 500; padding: 6px 0 8px; font-variant-numeric: tabular-nums; }
+.frise-item h4 { font-size: 19px; line-height: 1.35; margin-top: 2px; }
+.frise-item p:not(.meta) { margin-top: 4px; max-width: 64ch; }
+.frise-item .meta { font-weight: 600; }
+.frise-link { display: inline-block; margin-top: 8px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.frise-link::after { content: " ↗"; }
+.frise-refs { margin-top: 40px; margin-bottom: 10px; }
+.frise-fiche { margin-top: 28px; }
 
 /* ---------- pied de page ---------- */
 .footer { margin-top: 112px; padding-block: 56px 64px; }
@@ -423,9 +432,5 @@ a.tuto-title { color: var(--link); }
   .comp-code { width: 46px; height: 46px; font-size: 17px; }
   .proofs li { grid-template-columns: 1fr; gap: 4px; }
   .tuto-list li { flex-direction: column; gap: 8px; }
-  .notes li.sheet { grid-template-columns: 1fr; gap: 12px; }
-  .date-badge { flex-direction: row; align-self: start; }
-  .date-month, .date-year { padding: 3px 10px; }
-  .date-year { font-size: 16px; }
   .codeblock pre { padding-right: 20px; padding-top: 48px; font-size: 14px; }
 }

@@ -409,19 +409,47 @@
 
   R.veille = () => {
     const v = D.veille;
-    const dateBadge = (d) => {
-      const [y, m] = String(d || "").split("-");
+    /* "2026", "2026-07" ou "2026-07-28" → "2026", "juil. 2026", "28 juil. 2026" */
+    const dateText = (d) => {
+      const [y, m, j] = String(d || "").split("-");
       const month = MONTHS[Number(m) - 1];
-      return month
-        ? `<time class="date-badge" datetime="${esc(d)}"><span class="date-month">${month}</span><span class="date-year">${esc(y)}</span></time>`
-        : `<span class="date-badge"><span class="date-month">date</span><span class="date-year">?</span></span>`;
+      return [j ? Number(j) : "", month || "", y].filter(Boolean).join(" ");
+    };
+    const frise = (list) => {
+      /* une date sans mois ("2026") se range en fin d'année */
+      const key = (d) => (String(d).length === 4 ? `${d}-99` : String(d));
+      const sorted = [...list].sort((a, b) => key(a.date).localeCompare(key(b.date)));
+      const years = [...new Set(sorted.map((n) => String(n.date).slice(0, 4)))];
+      return `<ol class="frise">${years
+        .map(
+          (y) => `
+          <li class="frise-year"><h3>${esc(y)}</h3>
+            <ol>${sorted
+              .filter((n) => String(n.date).startsWith(y))
+              .map(
+                (n) => `
+              <li class="frise-item">
+                <p class="meta"><time datetime="${esc(n.date)}">${esc(dateText(n.date))}</time>${n.source && n.source.type ? ` · ${esc(n.source.type)}` : ""}</p>
+                <h4>${esc(n.titre)}</h4>
+                <p>${fmt(n.resume)}</p>
+                ${
+                  n.source && has(n.source.href)
+                    ? `<a class="frise-link" href="${esc(safeHref(n.source.href))}" target="_blank" rel="noopener">Consulter la source : ${esc(n.source.label)}<span class="sr-only"> (nouvel onglet)</span></a>`
+                    : ""
+                }
+              </li>`
+              )
+              .join("")}</ol>
+          </li>`
+        )
+        .join("")}</ol>`;
     };
     return `
       <section class="page-head wrap">
         <h1>Veille technologique</h1>
         <p class="hero-sub">${has(v.sujet) ? fmt(v.sujet) : "Sujet à définir"}</p>
         <nav class="jump" aria-label="Aller à une partie">
-          <a href="#pourquoi">Pourquoi</a><a href="#outils">Outils</a><a href="#methode">Méthode</a><a href="#trouve">Ce que j'ai trouvé</a><a href="#synthese-veille">Synthèse</a>
+          <a href="#pourquoi">Pourquoi</a><a href="#outils">Outils</a><a href="#methode">Méthode</a><a href="#trouve">Frise des sources</a><a href="#synthese-veille">Synthèse</a>
         </nav>
       </section>
       <div class="wrap">
@@ -438,24 +466,21 @@
           ${has(v.methode) ? `<ol class="method">${v.methode.map((m, i) => `<li><span class="step-n">${i + 1}</span><div><strong>${esc(m.etape)}</strong><p>${fmt(m.detail)}</p></div></li>`).join("")}</ol>` : todo()}
         </section>
         <section class="split" id="trouve" aria-labelledby="t-tr">
-          <h2 id="t-tr">Ce que j'ai trouvé</h2>
-          ${
-            has(v.decouvertes)
-              ? `<ol class="notes">${v.decouvertes
-                  .map(
-                    (n) => `
-              <li class="sheet">
-                ${dateBadge(n.date)}
-                <div>
-                  <h3>${esc(n.titre)}</h3>
-                  <p>${fmt(n.resume)}</p>
-                  ${n.source && has(n.source.href) ? `<p class="meta">Source : <a href="${esc(safeHref(n.source.href))}">${esc(n.source.label)}</a></p>` : ""}
-                </div>
-              </li>`
-                  )
-                  .join("")}</ol>`
-              : todo("Premières notes à publier")
-          }
+          <div>
+            <h2 id="t-tr">Frise des sources</h2>
+            <p class="meta">Chaque source est datée et vérifiée. Le lien l'ouvre dans un nouvel onglet.</p>
+          </div>
+          <div>
+            ${has(v.decouvertes) ? frise(v.decouvertes) : todo("Premières sources à ajouter")}
+            ${
+              has(v.references)
+                ? `<h3 class="frise-refs">Pages de référence, mises à jour en continu</h3><ul class="dash prose">${v.references
+                    .map((s) => `<li><a href="${esc(safeHref(s.href))}" target="_blank" rel="noopener">${esc(s.label)}<span class="sr-only"> (nouvel onglet)</span></a></li>`)
+                    .join("")}</ul>`
+                : ""
+            }
+            ${v.fiche && has(v.fiche.href) ? `<p class="frise-fiche"><a class="btn btn-primary" href="${esc(safeHref(v.fiche.href))}">${esc(v.fiche.label)}</a></p>` : ""}
+          </div>
         </section>
         <section class="split" id="synthese-veille" aria-labelledby="t-syn">
           <h2 id="t-syn">Synthèse</h2>
