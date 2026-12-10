@@ -5,6 +5,7 @@
 - `app.js` rend chaque page selon `<body data-page>` ; les pages `.html` ne sont que des coquilles.
 - Les preuves (AP, missions de stage, tutos, veille) sont reliées aux compétences par l'objet `competences: { cX: "ce que j'y ai fait" }` ; le tableau de synthèse en est déduit.
 - Dans les textes : `code` entre accents graves, ==surligné== entre doubles égals.
+- Cache : les pages `.html` chargent `styles.css`, `data.js` et `app.js` avec `?v=AAAAMMJJ` ; changer ce numéro dans toutes les pages à chaque modification de ces fichiers avant de pousser.
 - Doit fonctionner en ouvrant les fichiers directement (file://) : pas de modules ES, pas de fetch, pas de preload de police.
 - `A-REMPLIR.md` : questionnaire donné à l'étudiant ; ses réponses sont à reporter dans `data.js`.
 
