@@ -23,7 +23,8 @@ window.PORTFOLIO = {
     email: "Messaoudi.13mohamed@gmail.com",
     linkedin: "", // ex. "https://www.linkedin.com/in/ton-profil"
     github: "https://github.com/Escolait",
-    cv: "assets/CV.pdf"
+    cv: "assets/CV.pdf",
+    photo: "assets/photo.jpg" // photo du CV ; laisser "" pour ne pas l'afficher
   },
 
   /* ---------- Bloc 1 : Support et mise à disposition de services informatiques ---------- */

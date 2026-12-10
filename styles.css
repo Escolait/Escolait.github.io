@@ -193,6 +193,8 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01
 /* ---------- héro et en-têtes de page ---------- */
 .hero { padding-top: 56px; padding-bottom: 56px; }
 .hero .prose { margin-top: 24px; font-size: 20px; }
+.hero-photo { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: center; }
+.portrait { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-1); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .page-head { padding-top: 48px; padding-bottom: 40px; }
 .page-head .prose { margin-top: 20px; }
@@ -420,6 +422,8 @@ a.tuto-title { color: var(--link); }
   .nav { position: static; }
   html { scroll-padding-top: 16px; }
   .hero { padding-top: 32px; }
+  .hero-photo { grid-template-columns: 1fr; gap: 24px; }
+  .hero-photo .portrait { order: -1; width: 128px; }
   .hero .prose { font-size: 18px; }
   .page-head { padding-top: 32px; padding-bottom: 28px; }
   .split { grid-template-columns: 1fr; padding-top: 56px; }

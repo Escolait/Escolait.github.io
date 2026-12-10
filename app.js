@@ -102,14 +102,17 @@
     const identity = [e.annee, e.session, e.etablissement].filter(Boolean).join(" · ");
 
     return `
-      <section class="hero wrap" aria-labelledby="titre">
-        <h1 id="titre">${esc(fullName())}, étudiant en <mark>${esc(e.formation)}</mark>.</h1>
-        <p class="hero-sub">${esc(identity)}</p>
-        ${para(e.presentation, "Présentation à rédiger")}
-        <div class="actions">
-          <a class="btn btn-primary" href="competences.html">Voir mes compétences</a>
-          <a class="btn btn-text" href="${esc(safeHref(e.cv))}" download>Télécharger mon CV</a>
+      <section class="hero wrap${has(e.photo) ? " hero-photo" : ""}" aria-labelledby="titre">
+        <div class="hero-text">
+          <h1 id="titre">${esc(fullName())}, étudiant en <mark>${esc(e.formation)}</mark>.</h1>
+          <p class="hero-sub">${esc(identity)}</p>
+          ${para(e.presentation, "Présentation à rédiger")}
+          <div class="actions">
+            <a class="btn btn-primary" href="competences.html">Voir mes compétences</a>
+            <a class="btn btn-text" href="${esc(safeHref(e.cv))}" download>Télécharger mon CV</a>
+          </div>
         </div>
+        ${has(e.photo) ? `<img class="portrait" src="${esc(safeHref(e.photo))}" alt="Portrait de ${esc(fullName())}" width="480" height="600">` : ""}
       </section>
 
       <section class="wrap">
