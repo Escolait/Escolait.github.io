@@ -89,7 +89,7 @@
   R.index = () => {
     const e = D.etudiant;
     const ev = evidence();
-    const compDone = D.competences.filter((c) => has(c.mes_mots)).length;
+    const compDone = D.competences.filter((c) => has(c.definition)).length;
     const compShown = D.competences.filter((c) => ev.some((x) => c.id in x.competences)).length;
     const notes = D.veille.decouvertes || [];
     const progress = [
@@ -137,7 +137,7 @@
       <section class="split wrap" aria-labelledby="t-sommaire">
         <h2 id="t-sommaire">Ce que vous trouverez ici</h2>
         <ul class="intro-links">
-          <li><a href="competences.html">Compétences</a> : les six compétences du bloc 1 expliquées avec mes mots, les ateliers et stages qui les démontrent, et le tableau de synthèse.</li>
+          <li><a href="competences.html">Compétences</a> : les six compétences du bloc 1 expliquées en détail, les ateliers et stages qui les démontrent, et le tableau de synthèse.</li>
           <li><a href="realisations.html">Réalisations</a> : les ateliers de professionnalisation, ce que j'y ai fait, les outils et les livrables.</li>
           <li><a href="stages.html">Stages</a> : l'entreprise, son service informatique et mes missions.</li>
           <li><a href="tutos.html">Tutos</a> : des procédures que j'ai écrites et testées moi-même.</li>
@@ -171,12 +171,14 @@
             <span class="comp-code">${code(c.id)}</span>
             <h2 id="h-${esc(c.id)}">${esc(c.titre)}</h2>
           </header>
-          <h3>Avec mes mots</h3>
-          ${para(c.mes_mots)}
-          <details class="ref">
-            <summary>Ce que dit le référentiel <span class="mute">(${c.referentiel.length} critères)</span></summary>
-            <ul class="dash">${c.referentiel.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-          </details>
+          <h3>Ce que c'est</h3>
+          ${has(c.definition) ? `<div class="comp-def">${c.definition.map((p) => para(p)).join("")}</div>` : todo()}
+          <h3>Ce que ça comprend</h3>
+          <ul class="criteria">${c.referentiel
+            .map((r) => `<li><strong>${esc(r.critere)}</strong><p>${has(r.explication) ? fmt(r.explication) : todoInline()}</p></li>`)
+            .join("")}</ul>
+          <h3>Exemples</h3>
+          ${has(c.exemples) ? `<ul class="dash prose">${c.exemples.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>` : todo()}
           <h3>Où je l'ai mise en œuvre</h3>
           ${
             proofs.length
@@ -226,7 +228,7 @@
       <section class="page-head wrap">
         <h1>Compétences</h1>
         <p class="hero-sub">Bloc 1 · Support et mise à disposition de services informatiques</p>
-        <p class="prose">Pour chaque compétence : ce qu'elle recouvre, expliqué avec mes mots, puis les ateliers et missions de stage où je l'ai mise en œuvre.</p>
+        <p class="prose">Pour chaque compétence : ce que c'est, ce qu'elle comprend, puis des exemples et les travaux où je l'ai mise en œuvre.</p>
         <nav class="jump" aria-label="Aller à une compétence">
           ${D.competences.map((c) => `<a href="#${c.id}" title="${esc(c.titre)}">${code(c.id)}</a>`).join("")}
           <a href="#synthese">Synthèse</a>

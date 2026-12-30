@@ -282,12 +282,10 @@ h3 { font-size: 20px; line-height: 1.35; font-weight: 700; letter-spacing: -0.01
   background: var(--surface-flag); color: var(--link); font-size: 20px; font-weight: 800;
 }
 .comp > h3:first-of-type { margin-top: 28px; }
-.ref { margin-top: 20px; border-radius: 8px; background: var(--surface-tint); }
-.ref summary { cursor: pointer; padding: 12px 18px; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: baseline; }
-.ref summary::-webkit-details-marker { display: none; }
-.ref summary::before { content: "+"; font-weight: 800; color: var(--link); width: 1ch; }
-.ref[open] summary::before { content: "−"; }
-.ref ul { padding: 0 18px 16px 40px; }
+.comp-def .prose + .prose { margin-top: 14px; }
+.criteria li { padding: 14px 0; border-top: 1px solid var(--hairline); max-width: 68ch; }
+.criteria li:first-child { border-top: 0; padding-top: 4px; }
+.criteria p { margin-top: 4px; }
 
 .proofs li { display: grid; grid-template-columns: 5rem 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--hairline); }
 .proofs li:first-child { border-top: 0; padding-top: 4px; }

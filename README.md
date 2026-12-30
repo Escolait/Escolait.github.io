@@ -9,11 +9,11 @@ Portfolio de **Mohamed Messaoudi**, étudiant en 2e année de BTS SIO option SIS
 | Page | Contenu |
 | --- | --- |
 | [Accueil](https://escolait.github.io/) | Présentation, projet après le BTS, avancement du portfolio, CV |
-| [Compétences](https://escolait.github.io/competences.html) | Les 6 compétences du bloc 1, expliquées avec mes mots, et le tableau de synthèse des preuves |
+| [Compétences](https://escolait.github.io/competences.html) | Les 6 compétences du bloc 1, expliquées en détail avec des exemples, et le tableau de synthèse des preuves |
 | [Réalisations](https://escolait.github.io/realisations.html) | Mes 3 projets AP : site vitrine, infrastructure virtuelle (OPNsense, GLPI, WordPress), infrastructure physique redondante (ESXi, AD, Kea, Bind9) |
 | [Stages](https://escolait.github.io/stages.html) | Stage Erasmus de 2 mois en Norvège (Alta videregående skole) et rapport de stage |
 | [Tutos](https://escolait.github.io/tutos.html) | 11 tutos que j'ai écrits : GLPI, Kea DHCP et sa redondance, VLAN et Wi-Fi Cisco, OPNsense, Debian dans un AD… |
-| [Veille](https://escolait.github.io/veille.html) | Veille technologique sur IPv6, avec une frise chronologique des sources et une [fiche de révision](https://escolait.github.io/fiches-revision/fiche-ipv6.html) |
+| [Veille](https://escolait.github.io/veille.html) | Veille technologique sur la souveraineté numérique, avec une frise chronologique des sources |
 
 ## Comment c'est construit
 
@@ -47,6 +47,6 @@ app.js            rendu des pages
 styles.css        mise en page
 assets/           CV, rapport de stage, captures d'écran des tutos et des projets
 projets/ap1-mdc/  site réalisé pendant l'AP 1
-fiches-revision/  fiche de révision IPv6
+fiches-revision/  fiche de révision IPv6 (ancien sujet, non reliée au site)
 TUTOS/            tutos d'origine (Markdown)
 ```

@@ -32,72 +32,118 @@ window.PORTFOLIO = {
     {
       id: "c1",
       titre: "Gérer le patrimoine informatique",
-      referentiel: [
-        "Recenser et identifier les ressources numériques",
-        "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique",
-        "Mettre en place et vérifier les niveaux d'habilitation associés à un service",
-        "Vérifier les conditions de la continuité d'un service informatique",
-        "Gérer des sauvegardes",
-        "Vérifier le respect des règles d'utilisation des ressources numériques"
+      definition: [
+        "Le patrimoine informatique, c'est tout ce que l'organisation utilise pour travailler avec le numérique : les postes, les serveurs, les équipements réseau, les logiciels et leurs licences, les comptes et les données. Le gérer, c'est ==savoir ce qu'on a, où c'est, qui l'utilise et dans quel état c'est==.",
+        "C'est la base de tout le reste. Sans inventaire à jour, on ne sait pas quels postes mettre à jour, quelles licences payer ni quel matériel remplacer. Un appareil oublié est aussi un risque : personne ne le surveille et personne ne corrige ses failles.",
+        "Cette compétence suit le matériel pendant toute sa vie : achat, installation, utilisation, réparation, puis mise au rebut avec effacement des données."
       ],
-      mes_mots:
-        "Pour moi, c'est connaître tout ce que possède l'organisation (postes, serveurs, comptes) et contrôler qui a le droit d'y accéder. En Norvège, j'ajoutais chaque appareil autorisé à la ==liste blanche du Wi-Fi== à partir de son adresse MAC. C'est aussi pouvoir repartir après une panne : dans mon lab, un script lancé par `cron` sauvegarde automatiquement mes données dans le cloud."
+      referentiel: [
+        { critere: "Recenser et identifier les ressources numériques", explication: "Tenir un inventaire : nom, numéro de série, emplacement, utilisateur, système et logiciels installés. Un outil comme GLPI le remplit automatiquement grâce à un agent posé sur chaque poste." },
+        { critere: "Exploiter des référentiels, normes et standards adoptés par le prestataire informatique", explication: "Travailler avec des règles communes plutôt que chacun à sa façon. ITIL décrit les bonnes pratiques des services informatiques, ISO 27001 la gestion de la sécurité, et les guides de l'ANSSI donnent des recommandations concrètes." },
+        { critere: "Mettre en place et vérifier les niveaux d'habilitation associés à un service", explication: "Donner à chacun les droits dont il a besoin, et pas plus : c'est le principe du moindre privilège. On range les utilisateurs dans des groupes, on donne les droits aux groupes, puis on vérifie régulièrement et on ferme les comptes de ceux qui partent." },
+        { critere: "Vérifier les conditions de la continuité d'un service informatique", explication: "S'assurer que le service continue même si un élément tombe en panne : deux serveurs au lieu d'un, un onduleur, de la supervision. On prévoit aussi la marche à suivre pour redémarrer après un gros incident." },
+        { critere: "Gérer des sauvegardes", explication: "Choisir quoi sauvegarder, à quelle fréquence et où. La règle 3-2-1 sert de repère : trois copies, sur deux supports différents, dont une hors du site. Une sauvegarde n'est utile que si on a testé sa restauration." },
+        { critere: "Vérifier le respect des règles d'utilisation des ressources numériques", explication: "Contrôler que la charte informatique, les licences et le RGPD sont respectés : pas de logiciel sans licence, pas d'appareil inconnu sur le réseau, pas de données personnelles gardées sans raison." }
+      ],
+      exemples: [
+        "En Norvège, j'ajoutais chaque appareil autorisé à la ==liste blanche du Wi-Fi== à partir de son adresse MAC : les autres ne pouvaient pas se connecter.",
+        "Dans mon lab, un script lancé par `cron` sauvegarde automatiquement mes données dans le cloud."
+      ]
     },
     {
       id: "c2",
       titre: "Répondre aux incidents et aux demandes d'assistance et d'évolution",
-      referentiel: [
-        "Collecter, suivre et orienter des demandes",
-        "Traiter des demandes concernant les services réseau et système, applicatifs",
-        "Traiter des demandes concernant les applications"
+      definition: [
+        "C'est le support informatique : aider les utilisateurs quand quelque chose ne marche pas, ou quand ils ont besoin de quelque chose de nouveau. Le but est de ==remettre la personne au travail le plus vite possible==, puis d'éviter que le problème revienne.",
+        "On distingue trois cas. Un incident est une panne : « je n'ai plus Internet ». Une demande d'assistance est un besoin d'aide : « comment installer l'imprimante ? ». Une demande d'évolution est un changement : « il nous faudrait un dossier partagé pour l'équipe ».",
+        "Le support est organisé en niveaux. Le niveau 1 reçoit la demande et règle les cas courants. Si c'est trop complexe, il la transmet à un technicien spécialisé (niveau 2), puis à un expert ou à l'éditeur (niveau 3).",
+        "La technique ne suffit pas : il faut écouter, poser les bonnes questions, rester calme et expliquer sans jargon."
       ],
-      mes_mots:
-        "Quand un utilisateur a un problème, je l'écoute, je reproduis la panne et je cherche la cause du plus simple au plus compliqué : câble, configuration, compte. Pendant les examens en Norvège, des élèves ne pouvaient pas ouvrir leur session : nous leur avons donné des ==comptes de secours préparés à l'avance== pour qu'ils ne perdent pas de temps. Là-bas, je suivais aussi les demandes sous forme de tickets dans GLPI."
+      referentiel: [
+        { critere: "Collecter, suivre et orienter des demandes", explication: "Créer un ticket pour chaque demande, avec le demandeur, le problème et l'urgence. On fixe la priorité selon l'impact et l'urgence, on confie le ticket à la bonne personne et on le suit jusqu'à sa clôture. L'historique aide à résoudre plus vite un problème déjà rencontré." },
+        { critere: "Traiter des demandes concernant les services réseau et système, applicatifs", explication: "Dépanner ce qui fait tourner l'ensemble : connexion, adresse IP, DNS, Wi-Fi, ouverture de session, droits, serveur arrêté. On avance par étapes, du câble jusqu'au service, avec des outils comme `ping`, `ipconfig` ou les journaux du serveur." },
+        { critere: "Traiter des demandes concernant les applications", explication: "Aider sur les logiciels : installation, mise à jour, message d'erreur, réglage, compatibilité. On cherche si le problème vient du logiciel, du poste ou de l'utilisation, puis on note la solution dans une base de connaissances." }
+      ],
+      exemples: [
+        "Ma méthode : j'écoute l'utilisateur, je reproduis la panne et je cherche la cause du plus simple au plus compliqué (câble, configuration, compte).",
+        "Pendant les examens en Norvège, des élèves ne pouvaient pas ouvrir leur session : nous leur avons donné des ==comptes de secours préparés à l'avance== pour qu'ils ne perdent pas de temps.",
+        "Là-bas, je suivais aussi les demandes sous forme de tickets dans GLPI."
+      ]
     },
     {
       id: "c3",
       titre: "Développer la présence en ligne de l'organisation",
-      referentiel: [
-        "Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques",
-        "Référencer les services en ligne de l'organisation et mesurer leur visibilité",
-        "Participer à l'évolution d'un site Web exploitant les données de l'organisation"
+      definition: [
+        "La présence en ligne, c'est tout ce qu'on trouve d'une organisation sur Internet : son site, ses réseaux sociaux, sa fiche sur les moteurs de recherche, les avis des clients. C'est souvent ==la première image que les gens ont d'elle==.",
+        "La développer, c'est faire en sorte que l'organisation soit facile à trouver, que les informations soient justes et à jour, et que le site soit agréable à utiliser sur ordinateur comme sur téléphone.",
+        "Le rôle de l'informaticien va de la technique (nom de domaine, hébergement, certificat HTTPS, mises à jour, sauvegardes) au conseil : proposer une solution adaptée au budget et respecter la loi."
       ],
-      mes_mots:
-        "Une organisation doit être facile à trouver sur Internet : un site clair, un nom de domaine à son nom et un bon ==référencement== pour apparaître dans les premiers résultats des moteurs de recherche (titres de pages parlants, contenu utile, site rapide et accessible). Il faut aussi respecter la loi : en cours de CEJM, j'ai vu le RGPD, qui encadre les données personnelles collectées par un site, par exemple avec un formulaire d'inscription."
+      referentiel: [
+        { critere: "Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques", explication: "Publier un contenu clair et cohérent avec l'identité de l'organisation. La loi impose des règles : mentions légales, RGPD pour les données personnelles, accord pour certains cookies, droit d'auteur et droit à l'image pour les photos. Il faut aussi tenir compte du coût et de ce que le site rapporte." },
+        { critere: "Référencer les services en ligne de l'organisation et mesurer leur visibilité", explication: "Aider les moteurs de recherche à comprendre et à classer le site : titres de pages parlants, contenu utile, liens, site rapide et accessible. On mesure ensuite le résultat : nombre de visites, position dans les recherches, pages les plus vues." },
+        { critere: "Participer à l'évolution d'un site Web exploitant les données de l'organisation", explication: "Faire évoluer un site relié à une base de données, par exemple un catalogue, un agenda ou un formulaire d'inscription. On ajoute ou on corrige une page, on teste avant de mettre en ligne, et on protège les données saisies." }
+      ],
+      exemples: [
+        "En cours de CEJM, j'ai étudié le ==RGPD==, qui encadre les données personnelles collectées par un site, par exemple avec un formulaire d'inscription.",
+        "Ce portfolio est aussi ma propre présence en ligne : il est publié sur Internet avec GitHub Pages."
+      ]
     },
     {
       id: "c4",
       titre: "Travailler en mode projet",
-      referentiel: [
-        "Analyser les objectifs et les modalités d'organisation d'un projet",
-        "Planifier les activités",
-        "Évaluer les indicateurs de suivi d'un projet et analyser les écarts"
+      definition: [
+        "Un projet, c'est un travail avec un objectif précis, un début, une fin et des moyens limités : par exemple, installer une nouvelle infrastructure avant une date donnée. Travailler en mode projet, c'est ==avancer en équipe vers cet objectif avec une organisation claire==.",
+        "On doit tenir trois choses en même temps : le résultat attendu, le délai et le coût. Si l'une change, les autres bougent aussi. Ajouter une demande en cours de route, par exemple, prend du temps en plus.",
+        "Il y a deux grandes façons de s'organiser. Dans un cycle classique (cycle en V), on prévoit tout au début puis on avance étape par étape. Avec les méthodes agiles, comme Scrum, on livre par petites parties et on ajuste régulièrement avec le client."
       ],
-      mes_mots:
-        "Pour moi, c'est avancer en équipe vers un objectif commun avec une organisation claire : découper le travail en tâches, décider qui fait quoi et suivre l'avancement pour ne pas prendre de retard. Dans notre projet d'infrastructure à 5, on fait le point ==au début de chaque séance== et on suit chaque tâche en pourcentage dans un tableau partagé. On a aussi choisi que tout le monde touche à toutes les parties, pour que chacun comprenne l'ensemble du projet."
+      referentiel: [
+        { critere: "Analyser les objectifs et les modalités d'organisation d'un projet", explication: "Comprendre le besoin avant de commencer : lire le cahier des charges, poser des questions, repérer les contraintes et les risques. On décide ensuite qui fait quoi, avec quels outils, et comment l'équipe communique." },
+        { critere: "Planifier les activités", explication: "Découper le projet en tâches, estimer leur durée et les mettre dans l'ordre, car certaines dépendent d'autres : on installe le réseau avant les serveurs. Un diagramme de Gantt montre les tâches dans le temps, un tableau Kanban montre ce qui est à faire, en cours et terminé." },
+        { critere: "Évaluer les indicateurs de suivi d'un projet et analyser les écarts", explication: "Comparer ce qui était prévu et ce qui est fait : pourcentage d'avancement, retard, temps passé, budget. Quand il y a un écart, on cherche pourquoi et on réagit : redistribuer les tâches, simplifier ou revoir la date." }
+      ],
+      exemples: [
+        "Dans notre projet d'infrastructure à 5, on fait le point ==au début de chaque séance== et on suit chaque tâche en pourcentage dans un tableau partagé.",
+        "On a aussi choisi que tout le monde touche à toutes les parties, pour que chacun comprenne l'ensemble du projet."
+      ]
     },
     {
       id: "c5",
       titre: "Mettre à disposition des utilisateurs un service informatique",
-      referentiel: [
-        "Réaliser les tests d'intégration et d'acceptation d'un service",
-        "Déployer un service",
-        "Accompagner les utilisateurs dans la mise en place d'un service"
+      definition: [
+        "Un service informatique, c'est quelque chose que les utilisateurs utilisent sans voir ce qu'il y a derrière : le Wi-Fi, la messagerie, un dossier partagé, un logiciel, l'accès à Internet. Le mettre à disposition, c'est l'installer, le tester, le mettre en route et aider les gens à s'en servir.",
+        "Un service est prêt ==quand il marche pour l'utilisateur, pas seulement sur le serveur==. Un serveur peut être allumé et bien configuré alors que le poste client n'y a pas accès, à cause du pare-feu, du DNS ou d'un droit manquant.",
+        "Le travail suit toujours le même chemin : comprendre le besoin, préparer, tester, déployer, vérifier, former et documenter. On prévoit aussi un retour en arrière si la mise en service se passe mal."
       ],
-      mes_mots:
-        "Un service est prêt quand il marche pour l'utilisateur, pas seulement sur le serveur. Avant de le livrer, je le ==teste comme un utilisateur== : le poste client reçoit-il son adresse du DHCP, la page de GLPI s'ouvre-t-elle, le Wi-Fi demande-t-il bien le mot de passe ? En Norvège, j'ai installé les logiciels d'examen sur 15 postes et vérifié chacun avant l'épreuve. Mes tutos servent ensuite à expliquer la marche à suivre."
+      referentiel: [
+        { critere: "Réaliser les tests d'intégration et d'acceptation d'un service", explication: "Le test d'intégration vérifie que le service fonctionne avec le reste : réseau, annuaire, pare-feu, autres serveurs. Le test d'acceptation vérifie qu'il répond au besoin de l'utilisateur. On écrit pour chaque test ce qu'on fait, le résultat attendu et le résultat obtenu." },
+        { critere: "Déployer un service", explication: "Installer le service dans l'environnement réel. Sur beaucoup de postes, on automatise avec une image système, une stratégie de groupe (GPO) ou un script. On commence par un petit groupe, on choisit un moment qui gêne peu et on fait une sauvegarde avant." },
+        { critere: "Accompagner les utilisateurs dans la mise en place d'un service", explication: "Prévenir du changement, montrer comment faire, écrire une procédure simple avec des captures d'écran et rester disponible les premiers jours. Un bon service que personne ne sait utiliser ne sert à rien." }
+      ],
+      exemples: [
+        "Avant de livrer un service, je le ==teste comme un utilisateur== : le poste client reçoit-il son adresse du DHCP, la page de GLPI s'ouvre-t-elle, le Wi-Fi demande-t-il bien le mot de passe ?",
+        "En Norvège, j'ai installé les logiciels d'examen sur 15 postes et vérifié chacun avant l'épreuve.",
+        "Mes tutos servent ensuite à expliquer la marche à suivre."
+      ]
     },
     {
       id: "c6",
       titre: "Organiser son développement professionnel",
-      referentiel: [
-        "Mettre en place son environnement d'apprentissage personnel",
-        "Mettre en œuvre des outils et stratégies de veille informationnelle",
-        "Gérer son identité professionnelle",
-        "Développer son projet professionnel"
+      definition: [
+        "L'informatique change vite : un logiciel, une faille ou une méthode peut devenir important en quelques mois. Organiser son développement professionnel, c'est ==continuer à apprendre par soi-même==, pendant les études et tout au long de sa carrière.",
+        "Cela veut dire savoir où trouver une information fiable, s'entraîner régulièrement, garder une trace de ce qu'on apprend et faire le point sur ce qu'il reste à travailler.",
+        "C'est aussi se faire connaître et savoir où l'on va : montrer ses compétences avec un CV, un portfolio ou un profil en ligne, et choisir ses études, ses stages et ses certifications en fonction du métier visé."
       ],
-      mes_mots:
-        "J'apprends surtout en pratiquant : des vidéos YouTube et les articles d'IT-Connect pour comprendre, puis ==mon lab perso== pour tester. Chez moi, j'ai un serveur Proxmox avec un serveur DNS qui bloque les publicités et un serveur VPN. Quand une installation marche, j'en fais un tuto : c'est comme ça que sont nés ceux de ce portfolio."
+      referentiel: [
+        { critere: "Mettre en place son environnement d'apprentissage personnel", explication: "Réunir ce qui aide à apprendre : cours, documentation officielle, vidéos, forums, et surtout un endroit pour s'exercer sans risque. Un lab avec des machines virtuelles permet de casser, de réparer et de recommencer." },
+        { critere: "Mettre en œuvre des outils et stratégies de veille informationnelle", explication: "Suivre un sujet dans la durée : choisir un thème, sélectionner des sources sérieuses, recevoir les nouveautés (flux RSS, alertes, newsletters), vérifier l'information, puis la classer et la résumer." },
+        { critere: "Gérer son identité professionnelle", explication: "Contrôler l'image que l'on donne en ligne : CV à jour, portfolio, profil LinkedIn, dépôt GitHub. On vérifie aussi ce qui apparaît quand on cherche son nom et on règle la confidentialité de ses comptes personnels." },
+        { critere: "Développer son projet professionnel", explication: "Se fixer un objectif et les étapes pour l'atteindre : se renseigner sur les métiers et les formations, échanger avec des professionnels, choisir des stages utiles et faire le bilan de ce qu'on a aimé ou non." }
+      ],
+      exemples: [
+        "J'apprends surtout en pratiquant : des vidéos YouTube et les articles d'IT-Connect pour comprendre, puis ==mon lab perso== pour tester.",
+        "Chez moi, j'ai un serveur Proxmox avec un serveur DNS qui bloque les publicités et un serveur VPN.",
+        "Quand une installation marche, j'en fais un tuto : c'est comme ça que sont nés ceux de ce portfolio."
+      ]
     }
   ],
 
@@ -1005,103 +1051,94 @@ window.PORTFOLIO = {
 
   /* ---------- Veille technologique ---------- */
   veille: {
-    sujet: "IPv6 : où en est la transition, et ce que ça change pour l'administrateur réseau",
-    fiche: { label: "Ouvrir ma fiche de révision IPv6", href: "fiches-revision/fiche-ipv6.html" },
+    sujet: "Souveraineté numérique : comment une entreprise peut-elle réduire sa dépendance aux clouds et aux éditeurs américains ?",
     competences: {
-      c6: "Veille sur IPv6 : sources officielles datées et vérifiées, rangées dans une frise chronologique et une fiche de révision."
+      c6: "Veille sur la souveraineté numérique : sources datées et vérifiées, rangées dans une frise chronologique."
     },
     pourquoi: [
-      "Il n'y a plus d'adresses IPv4 neuves en Europe depuis 2019 : pour un administrateur réseau, IPv6 n'est plus une option.",
-      "En France, ==94 % des abonnés fixes ont déjà IPv6== : il est actif sur les postes, même quand personne ne l'a configuré.",
-      "Ça rejoint mes projets : plan d'adressage, DHCP Kea, DNS Bind9 et pare-feu OPNsense dans l'AP3, et mon lab Proxmox."
+      "La souveraineté numérique, c'est garder le contrôle de ses données et de ses outils. ==Stocker ses données en France ne suffit pas== si le fournisseur dépend d'une loi étrangère.",
+      "C'est un sujet d'administrateur : c'est lui qui installe l'hyperviseur, choisit l'hébergement et prépare les migrations.",
+      "Ça rejoint mes projets : l'AP3 tourne sur VMware ESXi, un produit américain, alors que mon lab utilise Proxmox, un logiciel libre autrichien. GLPI et OPNsense sont aussi des logiciels libres européens."
     ],
     outils: [
-      { nom: "Sites officiels", usage: "Arcep, RIPE NCC, Microsoft, RFC Editor : les chiffres et les textes d'origine." },
-      { nom: "IT-Connect", usage: "Articles et tutos en français pour comprendre et configurer." },
-      { nom: "YouTube", usage: "Vidéos pour comprendre le fonctionnement (SLAAC, NDP, double pile)." },
-      { nom: "Lab Proxmox", usage: "Tester moi-même ce que je lis : adresses des VM, DNS, fuite IPv6 du VPN." },
-      { nom: "Ma fiche IPv6", usage: "Je range ce que j'ai appris, avec des cartes question-réponse pour réviser avant l'oral." }
+      { nom: "Sites officiels", usage: "Légifrance, Sénat, ANSSI, CNIL, Commission européenne : les textes d'origine." },
+      { nom: "IT-Connect", usage: "Actualités et tutos en français, avec le point de vue de l'administrateur." },
+      { nom: "Presse informatique", usage: "Le Monde Informatique, pour suivre les éditeurs comme Broadcom (VMware)." },
+      { nom: "Lab Proxmox", usage: "Essayer des logiciels libres que j'héberge moi-même." }
     ],
     methode: [
-      { etape: "Collecter", detail: "Je lis les actus réseau (IT-Connect, YouTube) et je note chaque info sur IPv6." },
-      { etape: "Vérifier", detail: "Je remonte à la source d'origine (baromètre Arcep, avis Microsoft, RFC) et je note sa date." },
+      { etape: "Collecter", detail: "Je lis les actus informatiques et je note ce qui touche au cloud, aux licences et aux lois." },
+      { etape: "Vérifier", detail: "Je remonte à la source d'origine (loi, compte rendu, communiqué) et je note sa date." },
       { etape: "Ranger", detail: "Chaque source va dans la frise ci-dessous, avec ce qu'elle m'a appris et le lien pour la consulter." },
-      { etape: "Tester", detail: "Ce qui touche à la configuration, je l'essaie dans mon lab." }
+      { etape: "Relier", detail: "Je me demande ce que ça change pour un administrateur, et je compare avec les outils de mes projets." }
     ],
     decouvertes: [
       {
-        date: "2019-11-25",
-        titre: "L'Europe n'a plus d'adresses IPv4 neuves",
-        resume: "Le RIPE NCC, registre européen, attribue son dernier bloc IPv4. Depuis, une adresse IPv4 s'achète ou se loue.",
-        source: { label: "RIPE NCC : fin des adresses IPv4", href: "https://www.ripe.net/about-us/news/the-ripe-ncc-has-run-out-of-ipv4-addresses/", type: "Organisme officiel" }
+        date: "2018-03-23",
+        titre: "Le Cloud Act est voté aux États-Unis",
+        resume: "La justice américaine peut demander des données à un fournisseur soumis au droit américain, ==même si elles sont stockées hors des États-Unis==. C'est le point de départ de mon sujet.",
+        source: { label: "Texte de loi, 18 U.S.C. § 2713 (en anglais)", href: "https://www.law.cornell.edu/uscode/text/18/2713", type: "Texte de loi" }
       },
       {
-        date: "2020-10",
-        titre: "L'option DHCP 108 pour se passer d'IPv4",
-        resume: "Le serveur DHCPv4 peut dire au poste « tu peux te passer d'IPv4 ici ». C'est la base des réseaux « IPv6-mostly ».",
-        source: { label: "RFC 8925", href: "https://www.rfc-editor.org/rfc/rfc8925.html", type: "Norme" }
+        date: "2020-07-16",
+        titre: "La justice européenne annule le Privacy Shield",
+        resume: "Cet accord permettait d'envoyer des données personnelles vers les États-Unis. L'arrêt « Schrems II » l'annule. Un nouvel accord l'a remplacé en juillet 2023 : les règles peuvent donc changer d'un coup.",
+        source: { label: "CNIL : invalidation du Privacy Shield", href: "https://www.cnil.fr/fr/le-privacy-shield", type: "Organisme officiel" }
       },
       {
-        date: "2020-11",
-        titre: "Les États-Unis fixent un objectif IPv6 seul",
-        resume: "Le mémo M-21-07 vise ==80 % d'équipements fédéraux en IPv6 seul fin 2025==. En octobre 2025, aucune administration n'avait annoncé l'avoir atteint.",
-        source: { label: "Mémo américain OMB M-21-07", href: "https://www.whitehouse.gov/wp-content/uploads/2020/11/M-21-07.pdf", type: "Texte officiel" }
+        date: "2024-04-04",
+        titre: "VMware : les grandes entreprises alertent l'Europe",
+        resume: "Après le rachat de VMware par Broadcom, le Cigref dénonce les hausses de tarifs et les changements de licences. La dépendance n'est pas que juridique : ==un éditeur peut aussi changer ses prix==.",
+        source: { label: "Le Monde Informatique : le Cigref interpelle la Commission", href: "https://www.lemondeinformatique.fr/actualites/lire-le-cigref-interpelle-la-ce-pour-contrecarrer-broadcom-93412.html", type: "Presse" }
       },
       {
-        date: "2023-07",
-        titre: "AWS fait payer les adresses IPv4 publiques",
-        resume: "À partir du 1er février 2024, chaque IPv4 publique coûte 0,005 $ de l'heure, soit environ 43,80 $ par an. IPv4 devient un coût pour les entreprises.",
-        source: { label: "AWS : facturation des IPv4 publiques", href: "https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights/", type: "Éditeur" }
+        date: "2025-06-10",
+        titre: "Microsoft France ne peut pas garantir",
+        resume: "Au Sénat, on demande à Microsoft si les données des Français peuvent partir aux États-Unis sans l'accord de la France. Réponse sous serment : ==« Non, je ne peux pas le garantir »==, en précisant que ce n'est jamais arrivé.",
+        source: { label: "Sénat : compte rendu de l'audition", href: "https://www.senat.fr/compte-rendu-commissions/20250609/ce_commande_publique.html", type: "Organisme officiel" }
       },
       {
-        date: "2024-08-13",
-        titre: "Une faille Windows critique passe par IPv6",
-        resume: "La CVE-2024-38063, notée 9,8/10, se déclenche sans clic avec des paquets IPv6. La vraie protection, c'est la mise à jour, pas la désactivation d'IPv6.",
-        source: { label: "Microsoft MSRC : CVE-2024-38063", href: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38063", type: "Éditeur" }
+        date: "2025-12-17",
+        titre: "Un cloud à technologie Google est qualifié SecNumCloud",
+        resume: "SecNumCloud est la qualification de sécurité de l'ANSSI pour le cloud. S3NS, contrôlée par Thales, l'obtient avec la technologie de Google. Les données sont protégées des lois étrangères, mais la technologie reste américaine.",
+        source: { label: "S3NS : annonce de la qualification", href: "https://s3ns.io/actualite/s3ns-annonce-qualification-sec-num-cloud", type: "Éditeur" }
       },
       {
-        date: "2024-08",
-        titre: "Un nouveau préfixe pour la documentation",
-        resume: "La RFC 9637 ajoute `3fff::/20` à `2001:db8::/32` pour les exemples et les labs.",
-        source: { label: "RFC 9637", href: "https://www.rfc-editor.org/rfc/rfc9637.html", type: "Norme" }
+        date: "2026-03-19",
+        titre: "Les hébergeurs européens portent plainte contre Broadcom",
+        resume: "Le CISPE, qui réunit des fournisseurs de cloud en Europe, parle de coûts VMware en hausse de plus de 1 000 %. C'est le chiffre du plaignant, à prendre avec prudence.",
+        source: { label: "CISPE : communiqué de la plainte (en anglais)", href: "https://www.cispe.cloud/cispe-files-competition-complaint-against-broadcom", type: "Association professionnelle" }
       },
       {
-        date: "2025-07",
-        titre: "Baromètre Arcep 2025 : 87 % des clients fixes",
-        resume: "Données fin 2024 : 87 % des clients fixes et 70 % des clients mobiles ont IPv6 en France.",
-        source: { label: "Arcep : baromètre de la transition vers IPv6", href: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html", type: "Organisme officiel" }
+        date: "2026-04-09",
+        titre: "L'État veut sortir de ses dépendances",
+        resume: "La DINUM, qui pilote le numérique de l'État, annonce qu'elle quitte Windows pour Linux. Chaque ministère doit préparer un plan : postes, antivirus, bases de données, ==virtualisation et équipements réseau==.",
+        source: { label: "Ministère de l'Économie : communiqué de presse", href: "https://presse.economie.gouv.fr/souverainete-numerique-letat-accelere-la-reduction-de-ses-dependances-extra-europeennes/", type: "Organisme officiel" }
       },
       {
-        date: "2026-01-27",
-        titre: "L'Arcep vise un jour la fin d'IPv4",
-        resume: "Atelier IPv6 de l'Arcep : le but est d'arrêter IPv4 un jour, pas de garder les deux protocoles. ==Les entreprises et le Wi-Fi public sont en retard.==",
-        source: { label: "Arcep : atelier IPv6 du 27 janvier 2026", href: "https://www.arcep.fr/la-regulation/grands-dossiers-internet-et-numerique/lipv6/taskforce-ipv6-atelier-avancee-ipv6-france-27-janvier-2026.html", type: "Organisme officiel" }
+        date: "2026-04-14",
+        titre: "Un décret protège les données sensibles de l'État",
+        resume: "Pour ses données les plus sensibles, l'État doit choisir un cloud privé protégé contre l'accès d'un pays étranger. Cela se prouve par une qualification de l'ANSSI ou un équivalent européen.",
+        source: { label: "Légifrance : décret n° 2026-272", href: "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053900789", type: "Texte de loi" }
       },
       {
-        date: "2026-04-28",
-        titre: "Google dépasse 50 % d'IPv6",
-        resume: "Le 28 mars 2026, pour la première fois, plus de la moitié des utilisateurs de Google passe par IPv6 (50,1 %).",
-        source: { label: "APNIC : « Google hits 50% IPv6 »", href: "https://blog.apnic.net/2026/04/28/google-hits-50-ipv6", type: "Organisme officiel" }
+        date: "2026-04-24",
+        titre: "Les données de santé quittent Microsoft pour Scaleway",
+        resume: "La Plateforme des données de santé choisit un hébergeur français, avec 350 exigences techniques. La migration est prévue entre fin 2026 et début 2027 : ==changer de cloud prend des mois==.",
+        source: { label: "IT-Connect : Scaleway remplace Microsoft", href: "https://www.it-connect.fr/la-france-remplace-microsoft-par-scaleway-pour-heberger-les-donnees-de-sante/", type: "Presse" }
       },
       {
-        date: "2026",
-        titre: "Windows 11 intègre CLAT (464XLAT)",
-        resume: "Les applications IPv4 fonctionnent sur un réseau IPv6 seul : Windows rattrape Android et iOS.",
-        source: { label: "Microsoft : Windows CLAT disponible", href: "https://techcommunity.microsoft.com/blog/networkingblog/windows-clat-is-now-generally-available/4566348", type: "Éditeur" }
-      },
-      {
-        date: "2026-07",
-        titre: "Baromètre Arcep 2026 : 94 % des clients fixes",
-        resume: "Données fin 2025 : 94 % des clients fixes et 83 % des mobiles, mais ==seulement 38 % des sites web== et 25 % des serveurs mail. Le retard vient des hébergeurs et des entreprises.",
-        source: { label: "Arcep : baromètre de la transition vers IPv6", href: "https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html", type: "Organisme officiel" }
+        date: "2026-06-03",
+        titre: "L'Europe propose quatre niveaux de souveraineté",
+        resume: "Le projet de loi européen CADA classe les clouds de 1 (données stockées en Europe) à 4 (contrôle complet, sans influence d'un autre pays). C'est une proposition, pas encore une loi.",
+        source: { label: "Commission européenne : Cloud and AI Development Act (en anglais)", href: "https://digital-strategy.ec.europa.eu/en/policies/cloud-and-ai-development-act", type: "Organisme officiel" }
       }
     ],
     references: [
-      { label: "Google : statistiques IPv6 (mises à jour chaque jour)", href: "https://www.google.com/intl/fr/ipv6/statistics.html" },
-      { label: "Microsoft : configurer IPv6 dans Windows (KB 929852)", href: "https://learn.microsoft.com/fr-fr/troubleshoot/windows-server/networking/configure-ipv6-in-windows" },
-      { label: "Arcep : obligation IPv6 pour les fréquences 5G", href: "https://www.arcep.fr/actualites/actualites-et-communiques/detail/n/5g-7.html" }
+      { label: "ANSSI : sa position sur le cloud et SecNumCloud", href: "https://cyber.gouv.fr/secnumcloud-pour-les-fournisseurs-de-services-cloud" },
+      { label: "ANSSI : clouds en cours de qualification SecNumCloud", href: "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud" }
     ],
     synthese:
-      "IPv6 est déjà majoritaire chez les particuliers en France, mais les entreprises et les hébergeurs sont en retard parce que leur réseau IPv4 avec NAT « marche ». Le vrai risque n'est pas d'adopter IPv6, c'est de ==l'ignorer alors qu'il est déjà actif== sur tous les postes. En entreprise, je commencerais par une double pile bien filtrée et supervisée."
+      "Il y a deux dépendances : la loi (qui peut accéder à mes données ?) et l'éditeur (que faire s'il change ses prix ?). Une entreprise ne peut pas tout remplacer d'un coup. Je commencerais par ==lister les outils et repérer les données sensibles==, puis je choisirais pour elles un hébergeur européen. Pour le reste, je préférerais des logiciels dont on peut sortir facilement, comme Proxmox ou GLPI. Mais un logiciel libre n'est pas gratuit à gérer : il faut des personnes formées, des mises à jour et des sauvegardes."
   }
 };
